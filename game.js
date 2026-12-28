@@ -109,7 +109,7 @@ function start(){
  const [id,name,ship,type,gun,skill]=pilots[p]
  g={boost:{O:0,D:0,T:0,A:0},droneTime:0,preview23:[],fields:[],frost:0,impacts:[],shatter:0,assemble:0,muzzle:0,base:0,hits:0,precise:false,chain:0,window:0,peak:0,cut:0,kick:0,blazes:[],labels:[],gear:temple27()?{P:2,M:2,S:1,U:1}:practice()||rush()||chronos27()?{P:3,M:4,S:3,U:2}:{P:1,M:0,S:0,U:0},defeated:0,side:1,reload:.5,items:[],x:200,y:465,t:0,hp:mode().hp,shield:1.5,energy:practice()||chronos27()?100:10*part16(2),score:0,kills:0,near:0,casts:0,fire:0,wave:0,next:.35,enemies:[],shots:[],bullets:[],fx:[],orbit:[],beam:0,flash:0,paused:false,tip:0,slow:false}
  app.innerHTML=`<div class="play"><aside><div id="zone35"></div><div id="hull35"><span id="hp35"></span><div id="shield35"><i></i><i></i><i></i></div></div><small>FLIGHT　/　${num25(s)}</small><div class="mobile"><small>점수</small><div id="score" class="stat"></div></div>${face(p)}<h3>${name} · ${ship}</h3><p>${title29(p)}　 /　자동 사격</p><b class="mobile" id="lives"></b>${gearPanel()}<div id="charge" class="mobile rule"><label>${skill}　<b id="energy"></b></label>${bar(0)}</div><p id="status" class="muted"></p></aside>
- <div class="field"><canvas id="field" width="800" height="1124" aria-label="비행 전장"></canvas>${alertPanel()}<div id="veil" hidden><h3>일시정지</h3><div id="tools35"></div><p>보급품에 접근하면 획득 · 도감에서 효과 확인<br>P 주무기 · M 미사일(4단계) · S 보호막(최대 3회)<br>금빛 해골은 엘리트 · 격추 시 강화 보급<br>H 내구도 +1 · U 반격 강화<br>50% 반격 · 100% 궁극기<br>최대치 보급품은 500점과 충전 10%로 전환됩니다.<br>4초 이내 연속 격추 · 3 / 6 / 10콤보<br>격추 점수 ×1.5 / ×2 / ×3 · 내구도 손실 시 종료</p><button class="go" onclick="pause()">계속하기</button><br><button onclick="show(1)">출격 종료</button></div></div>
+ <div class="field"><canvas id="field" width="800" height="1124" aria-label="비행 전장"></canvas>${alertPanel()}<div id="veil" hidden><h3>일시정지</h3><div id="tools35"></div><p>보급품에 닿으면 획득 · 도감에서 효과 확인<br>P 주무기 · M 미사일(4단계) · S 보호막(최대 3회)<br>금빛 해골은 엘리트 · 격추 시 강화 보급<br>H 내구도 +1 · U 반격 강화<br>50% 반격 · 100% 궁극기<br>최대치 보급품은 500점과 충전 10%로 전환됩니다.<br>4초 이내 연속 격추 · 3 / 6 / 10콤보<br>격추 점수 ×1.5 / ×2 / ×3 · 내구도 손실 시 종료</p><button class="go" onclick="pause()">계속하기</button><br><button onclick="show(1)">출격 종료</button></div></div>
  <aside><small id="opname">${practice()?"BOSS　/　PRACTICE":campaign()?"CAMPAIGN　/　"+num25(s):"SURVIVAL　/　60 SEC"}</small><h3 id="location">${areas[s][2]}</h3><div id="segments15"></div><div id="clock" class="mobile"></div><p id="hint">중앙의 흰 점을 지키세요.<br>적탄을 스치면 충전됩니다.</p><div id="radio14" hidden role="status"><b></b><p></p></div><div class="rule manual14"><small>CONTROLS</small></div><p class="manual14">방향키 · WASD　이동<br>Shift　저속 이동<br>Space　반격<br>Esc　일시정지</p><div style="flex:1"></div><button class="mobile" aria-pressed="false" id="precision" onclick="slow15()">저속 이동</button><button class="mobile" id="cast" onclick="cast()">반격</button><button class="mobile" aria-label="일시정지" id="pause" onclick="pause()">일시정지</button></aside></div>`
  if(seasonStart25&&narrative()&&s===6&&!checkpoint)g.gear={P:2,M:2,S:1,U:1};if(special())startSpecial();else if(practice()){g.t=approach;enterBoss()}else if(campaign())restore()
  for(const id of ['wide15','book','mute','settings']){
@@ -538,7 +538,7 @@ function spread(o,num,angle,width,speed){
  }
 }
 function laser(x,y,delay,source){
- sound("laser");g.boss.lasers.push({x,y,delay,source})
+ sound("laser");g.boss.lasers.push({x,y,delay,source,total45:delay})
 }
 function bossStep(dt){
  const b=g.boss;b.t+=dt;b.open-=dt;if(b.vulnerable21>0)b.vulnerable21-=dt
@@ -591,7 +591,7 @@ function bossStep(dt){
 }
 const phaseColors=['','#ffdb82','#6cf1ed','#ff7056']
 const phaseTitles=[['날개 포격','교차 사격','광폭화'],['집게 조준','협공','광폭화'],['장갑 방어','역회전','광폭화']]
-const rageTips=['세 차례 연사를 피한 뒤 청록색 핵을 노리세요.','양쪽 탄막 사이로 진입하고 조준탄을 옆으로 피하세요.','두 줄의 레이저가 동시에 발사됩니다. 점선 사이에 공간을 확보하세요.']
+const rageTips=['세 차례 연사를 피한 뒤 청록색 핵을 노리세요.','양쪽 탄막 사이로 진입하고 조준탄을 옆으로 피하세요.','두 줄의 레이저가 동시에 발사됩니다. 경계선 사이에 공간을 확보하세요.']
 function wreck(c,e,t){
  c.save();c.translate(e.x,e.y)
  circle(0,0,e.r,'#101526ed','#696779',2)
@@ -632,17 +632,15 @@ function paintBoss(c){
 
 }
 function danger42(c){
- function ray(x,y,r,warning){
-  c.fillStyle=warning?'#ffa62a40':'#310b23';c.fillRect(x-r,y,2*r,562)
-  if(warning){
-   c.setLineDash([8,5]);c.beginPath();c.moveTo(x,y);c.lineTo(x,562)
-   c.lineWidth=5;c.strokeStyle='#301522';c.stroke();c.lineWidth=2.5;c.strokeStyle='#ffcc56';c.stroke();c.setLineDash([])
-  }else{
+ function ray(x,y,r,delay,total){
+  if(delay>0)lane45(c,x,y,x,562,r,1-delay/(total||1))
+  else{
+   c.fillStyle='#310b23';c.fillRect(x-r,y,2*r,562)
    c.fillStyle='#ff174b';c.fillRect(x-r+1,y,2*r-2,562);c.fillStyle='#fff8d6';c.fillRect(x-r*.42,y,r*.84,562)
   }
  }
- for(const e of g.enemies)if(!e.part&&(e.beamTime>0||e.warning>0&&(e.kind===7||e.kind===25)))ray(e.x,e.y,10,!(e.beamTime>0))
- if(!g.entry&&!g.collapse&&g.boss)for(const l of g.boss.lasers)ray(l.x,l.y,14,l.delay>0)
+ for(const e of g.enemies)if(!e.part&&(e.beamTime>0||e.warning>0&&(e.kind===7||e.kind===25)))ray(e.x,e.y,10,e.beamTime>0?0:e.warning,e.total45)
+ if(!g.entry&&!g.collapse&&g.boss)for(const l of g.boss.lasers)ray(l.x,l.y,14,l.delay,l.total45)
  circle(g.x,g.y,4,'#fff','#081728',1.6)
  paintSalvo39(c)
 }
@@ -662,7 +660,7 @@ function campaignHud(set){
  if(g.boss?.mid){set('clock','MID');set('hint',tactics[s]);return}
  const b=g.boss,left=Math.ceil((g.midDone?approach:60)-g.t)
  set('clock',b?('PHASE '+(b.step26+1)+'/5'):Math.floor(left/60)+':'+String(left%60).padStart(2,'0'))
- set('hint',!b?g.midDone?'최종 보스 접근 중 · '+areas[s][3]:'중간 보스 접근 중 · '+mids[s]:b.last26>0?'최후의 탄막을 피하세요. '+b.last26.toFixed(1)+'초 후 핵 잠금 해제':b.nodes.some(n=>n.power26&&n.hp>0)?'청록색 동력기 두 개와 남은 포대를 파괴하세요.':b.ult?escape21[s]:b.vulnerable21>0?'중앙 핵에 1.5배 피해를 줄 수 있습니다.':b.lasers.length?'황색 점선에서 벗어나세요. 레이저는 반사할 수 없습니다.':s>=6&&!b.core.locked?'장갑 해제 · 중앙의 핵을 집중 공격하세요.':b.phase===3?rageTips[s]:s===0&&!b.nodes.some(n=>n.hp>0)?'양쪽 포대 파괴 완료! 중앙의 핵에 집중하세요.':s===1&&!b.nodes.some(n=>n.hp>0)?'집게 파괴 완료! 중앙 포격을 피해 핵을 노리세요.':s===2&&!b.core.locked?'장갑 해제! 이마의 황금색 핵을 공격하세요.':s===5&&!b.core.locked?'장갑 해제! 중앙 보석을 노리세요.':areas[s][4])
+ set('hint',!b?g.midDone?'최종 보스 접근 중 · '+areas[s][3]:'중간 보스 접근 중 · '+mids[s]:b.last26>0?'최후의 탄막을 피하세요. '+b.last26.toFixed(1)+'초 후 핵 잠금 해제':b.nodes.some(n=>n.power26&&n.hp>0)?'청록색 동력기 두 개와 남은 포대를 파괴하세요.':b.ult?escape21[s]:b.vulnerable21>0?'중앙 핵에 1.5배 피해를 줄 수 있습니다.':b.lasers.length?'황색 경계에서 벗어나세요. 레이저는 반사할 수 없습니다.':s>=6&&!b.core.locked?'장갑 해제 · 중앙의 핵을 집중 공격하세요.':b.phase===3?rageTips[s]:s===0&&!b.nodes.some(n=>n.hp>0)?'양쪽 포대 파괴 완료! 중앙의 핵에 집중하세요.':s===1&&!b.nodes.some(n=>n.hp>0)?'집게 파괴 완료! 중앙 포격을 피해 핵을 노리세요.':s===2&&!b.core.locked?'장갑 해제! 이마의 황금색 핵을 공격하세요.':s===5&&!b.core.locked?'장갑 해제! 중앙 보석을 노리세요.':areas[s][4])
 }
 
 
@@ -787,11 +785,11 @@ const intel=[
  '편대가 흩어지기 전에 가운데 기체를 노리세요.',
  '경고 고리가 줄어들면 기뢰에서 멀어지세요.',
  '부채꼴 포격이 시작되면 한 방향으로 이동하세요.',
- '노란 점선이 고정되면 옆으로 비키세요.',
+ '황색 경계이 고정되면 옆으로 비키세요.',
  '전류가 시계 방향과 반대 방향으로 번갈아 퍼집니다.',
  '교차 비행하며 양옆에서 쏩니다. 중앙을 주의하세요.',
  '잠수 중에는 피해를 받지 않습니다. 부상할 때 조준하세요.',
- '황색 점선이 보이면 경로를 벗어나세요. 반격으로 지울 수 없습니다.',
+ '황색 경계이 보이면 경로를 벗어나세요. 반격으로 지울 수 없습니다.',
  '파란 방패가 꺼지는 순간을 노리세요.',
  '접근할 때 방향을 바꿔 돌진 경로를 피하세요.',
  '주황 미사일이 추적을 멈춘 뒤 반대로 꺾으세요.',
@@ -937,6 +935,7 @@ function stepUnit(e,dt){
  if(e.dive||e.form===6||[3,9,15,23,26].includes(k))e.aim=clamp(e.aim,-.85,.85)
  e.warning=k>=30?[.32,.38,.88,.5,.61,.56][k%6]:[.16,.86,.44,.68,.41,.16,.55,1,.35,.62,.61,.72,0,0,0,.62,.35,.65,.4,.25,.84,.56,.68,.61,.49,.95,.67][k]
  if(e.form===6||e.dive)e.warning=.77
+ e.total45=e.warning
  if((k===7||k===25))sound('alarm')
 }
 function paintUnit(c,e){
@@ -944,13 +943,12 @@ function paintUnit(c,e){
  c.save()
  if(e.warning>0){
  const dash=e.dive||e.form===6||[3,9,15,23,26].includes(k)
- const col=(k===7||k===25)?'#ff555e':dash?'#ffda51':k===4?'#be95ff':'#ffd16e'
- circle(e.x,e.y,e.r+3+e.warning*13,null,col,1.5)
  if(dash&&k!==7&&k!==25){
- const a=(k===7||k===25)?0:e.aim,len=(k===7||k===25)?562:e.dive||e.form===6?182:k===9?142:k===15?169:182
- c.save();c.translate(e.x,e.y);c.rotate(-a);c.fillStyle=col
- c.globalAlpha=.16;c.fillRect(-8,0,16,len);c.globalAlpha=1;c.setLineDash([6,5])
- c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.lineTo(0,len);c.stroke();c.restore()
+ const len=k===9?142:k===15?169:182
+ lane45(c,e.x,e.y,e.x+Math.sin(e.aim)*len,e.y+Math.cos(e.aim)*len,8,1-e.warning/(e.total45||.77),true)
+ }else if(k!==7&&k!==25){
+ const charge=1-e.warning/(e.total45||1)
+ circle(e.x,e.y+e.r,2+charge*3,'#ffe59b','#ff8738',1)
  }
  }
  if(e.copy)c.globalAlpha=.62;else if(e.locked)c.globalAlpha=.35
@@ -985,15 +983,18 @@ function rarity23(bonus=false,n=Math.random()){
  return bonus?(n<.25?2:1):n<.05?2:n<.30?1:0
 }
 function drop23(e,id,bonus=false){
- g.items.push({id,x:clamp(e.x,22,378),y:Math.min(520,e.y),age:0,tier:rarity23(bonus),pull:bonus})
+ g.items.push({id,x:clamp(e.x,22,378),y:Math.min(520,e.y),age:0,tier:rarity23(bonus)})
 }
 function supplyDrop(e){
  if(g.boss)return
- const n=g.defeated++
  if(e.elite)return
- const stride=mode().level>=4?6:mode().level===3?5:4
- if(n%stride===0)drop23(e,'PMSUH'[Math.floor(n/stride)%5])
- if(n%12===9)drop23(e,'OEDTAG'[(s+Math.floor(n/12))%6])
+ const stride=mode().level>=4?7:mode().level===3?6:5
+ const n=++g.defeated
+ if(n%stride!==0||g.items.length>=2)return
+ // Five equipment and two utility slots per cycle, with no double drops.
+ const cycle=Math.floor((n/stride-1)/7),slot=(n/stride-1)%7
+ const id='PM-SU-H'[slot]
+ drop23(e,id==='-'?'OEDTAG'[(s+cycle*2+(slot===5?1:0))%6]:id)
 }
 function collect(id,tier=0){
  const [label,color,max]=supplies[id],factor=[1,1.5,2][tier]
@@ -1082,7 +1083,7 @@ function buffs23(c){
 }
 function supplyBook23(j){
  const el=$('codex')
- el.innerHTML='<div class="flex"><h3>보급품 도감</h3><button onclick="atlasPage('+j+')">항로 도감</button><button onclick="$(\'codex\').close()">닫기</button></div><p>은색 일반 70% · 금색 ★ 희귀 25% · 무지개 ★★ 전설 5%</p><p>장비와 수리는 1단계 / 2단계 / 최대치로 적용됩니다. 시간제 효과는 1배 / 1.5배 / 2배입니다. 같은 효과를 얻으면 더 긴 시간이 적용됩니다.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));gap:8px">'+[...key23].map((id,i)=>'<div style="display:flex;align-items:center;gap:10px;background:#081628;padding:9px;border:1px solid #324961;border-radius:7px"><canvas width="80" height="80" style="width:48px;height:48px;flex:none"></canvas><div style="font-size:13px;line-height:1.55"><b style="color:'+supplies[id][1]+'">'+id+'　'+supplies[id][0]+'</b><br>'+supplies[id][3]+'</div></div>').join('')+'</div><p>엘리트와 중간 보스는 희귀 이상을 지급합니다. 전자기 폭탄은 희귀부터 0.75초 / 1.5초간 무적입니다.</p><p>주황 조준선은 추적 준비, 빨간 십자선은 미사일 고정, 내 기체의 붉은 프레임은 적의 추적 경고입니다.</p>'
+ el.innerHTML='<div class="flex"><h3>보급품 도감</h3><button onclick="atlasPage('+j+')">항로 도감</button><button onclick="$(\'codex\').close()">닫기</button></div><p>은색 일반 70% · 금색 ★ 희귀 25% · 무지개 ★★ 전설 5%</p><p>장비와 수리는 1단계 / 2단계 / 최대치로 적용됩니다. 시간제 효과는 1배 / 1.5배 / 2배입니다. 같은 효과를 얻으면 더 긴 시간이 적용됩니다.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));gap:8px">'+[...key23].map((id,i)=>'<div style="display:flex;align-items:center;gap:10px;background:#081628;padding:9px;border:1px solid #324961;border-radius:7px"><canvas width="80" height="80" style="width:48px;height:48px;flex:none"></canvas><div style="font-size:13px;line-height:1.55"><b style="color:'+supplies[id][1]+'">'+id+'　'+supplies[id][0]+'</b><br>'+supplies[id][3]+'</div></div>').join('')+'</div><p>엘리트와 중간 보스는 희귀 이상을 지급합니다. 전자기 폭탄은 희귀부터 0.75초 / 1.5초간 무적입니다.</p><p>보급품은 기체에 직접 닿거나 자석이 작동할 때 획득합니다. 황금빛 경계가 차오르면 위험 범위에서 벗어나세요.</p>'
  el.querySelectorAll('canvas').forEach((a,i)=>icon23(a.getContext('2d'),i,40,40,80));el.scrollTop=0
 }
 function stepGear(dt){
@@ -1092,9 +1093,8 @@ function stepGear(dt){
  item.age+=dt
  const d=dist(g,item)
  if(d<28){collect(item.id,item.tier);return false}
- if(g.boost.A||d<96||campaign()&&!g.boss&&(g.t>118||!g.midDone&&g.t>58))item.pull=true
- if(item.pull){
- const f=Math.min(1,405*dt/d)
+ if(g.boost.A>0){
+  const f=Math.min(1,405*dt/d)
  item.x+=(g.x-item.x)*f;item.y+=(g.y-item.y)*f
  }else item.y+=dt*79
  return item.y<581
@@ -1249,7 +1249,7 @@ function impactHud(c){
 
 const routes14=[
  ['잠긴 구도심','등대항의 불빛','옥상에 남은 구조 신호를 따라 등대항으로 진입하세요. 너울의 날개 포대를 파괴해 대피선이 나갈 길을 확보하세요.','항로 확보','주택가 옥상에서 신호 확인. 대피선을 부두로 보낸다.','마지막 탑승자까지 확인했다. 등대 쪽을 부탁한다.','해무의 날개','날개 포대 파괴 후 청록색 핵을 노리세요.'],
- ['해상 풍력단지','멈춰 버린 바람','대수문에 전력을 보내던 변전소가 끊겼습니다. 집게등의 레이저를 피하며 양쪽 집게를 무력화하세요.','전력 복구','대피선이 외해에 진입했다. 변전소 응답은 아직 없다.','예비 전력으로 전환한다. 풍력단지 끝까지 밀고 가라.','폭풍의 요새','흰 점선을 피해 집게를 하나씩 파괴하세요.'],
+ ['해상 풍력단지','멈춰 버린 바람','대수문에 전력을 보내던 변전소가 끊겼습니다. 집게등의 레이저를 피하며 양쪽 집게를 무력화하세요.','전력 복구','대피선이 외해에 진입했다. 변전소 응답은 아직 없다.','예비 전력으로 전환한다. 풍력단지 끝까지 밀고 가라.','폭풍의 요새','황색 경계을 피해 집게를 하나씩 파괴하세요.'],
  ['해온 대수문','새벽을 여는 문','전력은 돌아왔지만 이무기가 수문을 봉쇄했습니다. 몸통 포대 세 곳을 부수고 이마의 동력핵을 파괴하세요.','수문 개방','대피선 전부 수문 앞에 도착. 남은 시간은 한 번의 밀물뿐이다.','수문 제어실 연결 완료. 봉쇄만 풀리면 바로 연다.','수문의 파수꾼','몸통 포대 세 곳을 부순 뒤 이마를 노리세요.']
 ]
 const voices=[
@@ -1492,17 +1492,55 @@ function flank24(dt){
  }
  g.salvo24=null
 }
+// Draw only the preview. Live beams use their original damage geometry.
+function lane45(c,x,y,toX,toY,r,progress,direction=false){
+ const length=Math.hypot(toX-x,toY-y)
+ if(length<1)return
+ const u=clamp(progress,0,1)
+ c.save();c.translate(x,y);c.rotate(-Math.atan2(toX-x,toY-y))
+ const shade=c.createLinearGradient(-r,0,r,0)
+ shade.addColorStop(0,'#ff8b3055');shade.addColorStop(.5,'#ffbf4514');shade.addColorStop(1,'#ff8b3055')
+ c.fillStyle=shade;c.fillRect(-r,0,r*2,length)
+ for(const side of [-1,1]){
+  const edge=side*r
+  c.fillStyle='#31142ac9';c.fillRect(edge-1.5,0,3,length)
+  c.fillStyle='#ffa640';c.fillRect(edge-.75,0,1.5,length)
+  c.fillStyle='#fff3a0';c.fillRect(edge-1,0,2,length*u)
+ }
+ if(direction){
+  const y=Math.min(length-8,16+u*(length-24))
+  c.beginPath();c.moveTo(-r*.68,y-7);c.lineTo(0,y);c.lineTo(r*.68,y-7)
+  c.strokeStyle='#fff4ba';c.lineWidth=2.4;c.stroke()
+ }
+ c.restore()
+}
+function area45(c,f,u){
+ const {x,y,r}=f
+ c.save()
+ const fill=c.createRadialGradient(x,y,0,x,y,r)
+ fill.addColorStop(0,'#ff810809');fill.addColorStop(.76,'#ff990022');fill.addColorStop(1,'#ff701084')
+ circle(x,y,r,fill,'#46192a',4)
+ circle(x,y,r,null,'#ff9f38',1.5)
+ c.beginPath();c.arc(x,y,r-2,-Math.PI/2,Math.PI*(2*u-.5))
+ c.strokeStyle='#fff2a2';c.lineWidth=3;c.stroke()
+ if(u>.78)circle(x,y,r-5,null,'#ff895d',1.4)
+ c.restore()
+}
 function mark24(c){
  const v=g.salvo24
  if(!v)return
- c.save()
+ const u=1-v.t/(v.rear?1.15:.95)
  for(const o of v.points){
- c.save();c.translate(o.x,o.y);c.rotate(-o.a)
- c.strokeStyle='#ffb467';c.lineWidth=1.5;c.setLineDash([5,6]);c.beginPath();c.moveTo(0,13);c.lineTo(0,440);c.stroke()
- c.setLineDash([]);c.fillStyle='#421226';c.beginPath();c.arc(0,0,9,0,Math.PI*2);c.fill();c.stroke()
- c.rotate(o.a);c.fillStyle='#fff';c.font='bold 14px sans-serif';c.textAlign='center';c.fillText('!',0,5);c.restore()
+  c.save();c.translate(o.x,o.y);c.rotate(-o.a)
+  const half=mode().level>=5?.61:.335
+  const len=110+u*48
+  const shade=c.createLinearGradient(0,0,0,len)
+  shade.addColorStop(0,'#ff78218c');shade.addColorStop(1,'#ffa63200')
+  c.fillStyle=shade;c.beginPath();c.moveTo(0,0);c.arc(0,0,len,Math.PI/2-half,Math.PI/2+half);c.closePath();c.fill()
+  c.strokeStyle='#ffc36c';c.lineWidth=2;c.beginPath();c.arc(0,0,14+u*26,Math.PI/2-half,Math.PI/2+half);c.stroke()
+  c.fillStyle='#fff1b7';c.beginPath();c.moveTo(-5,0);c.lineTo(0,10);c.lineTo(5,0);c.fill();c.restore()
  }
- c.restore()
+
 }
 
 function mode(){return modes[$('level').selectedIndex]}
@@ -2002,7 +2040,7 @@ tactics.push('양현에서 발사되는 어뢰를 한쪽으로 유인하세요.'
 phaseTitles.push(['빙편 사격','어뢰 추격','광폭화'],['용광로 포격','열선 봉쇄','광폭화'],['광륜 방어','나선 기류','광폭화'])
 rageTips.push('어뢰가 꺾인 뒤 반대 방향으로 선회하세요.','주황색 부채꼴 사이에서 붉은 조준선을 피하세요.','고리의 회전 방향이 바뀝니다. 틈을 따라 움직이세요.')
 const newFoes=['빙침 요격기','눈꽃 회전기','쌍동 잠수정','설원 자주포','화염 박쥐','고열 기뢰','잿빛 전갈','분화 잠항정','백익 매','분광 드론','위성 포대','뇌광 창기']
-const advice=['점선을 확인한 뒤 옆으로 이동하세요.','여섯 갈래 탄 사이로 진입하세요.','어뢰가 꺾이면 반대로 움직이세요.','좌우 포문 사이를 노리세요.','교차 진입 후 양옆으로 퍼집니다.','두 겹의 원형 탄막을 주의하세요.','가운데 침을 먼저 피하세요.','잠항 중에는 공격이 통하지 않습니다.','급강하 직전 방향을 고정합니다.','세 갈래 광탄 사이로 이동하세요.','붉은 레이저 예고선을 벗어나세요.','돌진 후 후방으로 탄막을 남깁니다.']
+const advice=['경계선을 확인한 뒤 옆으로 이동하세요.','여섯 갈래 탄 사이로 진입하세요.','어뢰가 꺾이면 반대로 움직이세요.','좌우 포문 사이를 노리세요.','교차 진입 후 양옆으로 퍼집니다.','두 겹의 원형 탄막을 주의하세요.','가운데 침을 먼저 피하세요.','잠항 중에는 공격이 통하지 않습니다.','급강하 직전 방향을 고정합니다.','세 갈래 광탄 사이로 이동하세요.','붉은 레이저 예고선을 벗어나세요.','돌진 후 후방으로 탄막을 남깁니다.']
 for(let i=0;i<12;i++){
  names[15+i]=newFoes[i];intel[15+i]=advice[i]
 }
@@ -2468,26 +2506,12 @@ function bossMark23(c,b,e){
  c.fillStyle='#163548';c.strokeStyle='#6affe0';c.lineWidth=1.6;c.beginPath()
  c.moveTo(0,-r*.68);c.lineTo(7,-r*.5);c.lineTo(7,r*.5);c.lineTo(0,r*.68);c.closePath();c.fill();c.stroke();c.restore()
  }
- c.fillStyle='#031a25ee';c.fillRect(-54,-r-38,108,16);c.font='bold 11px monospace';c.fillStyle='#70ffdf';c.textAlign='center'
- c.fillText('WEAK POINT '+b.open.toFixed(1)+'s',0,-r-26)
  }
- bracket23(c,0,0,r+(open&&!reduced()?2+2*Math.sin(b.t*9):0),e.locked?'#92a5b7':open?'#48ffda':b.phase===3?'#ff5454':'#ffc063')
  if(!core){
  c.fillStyle='#051021';c.fillRect(-21,r+2,42,7)
  c.fillStyle='#ffba47';for(let j=0;j<8;j++)if(e.hp/e.max>j/8)c.fillRect(-19+j*5,r+4,4,3)
  }
  c.restore()
-}
-function marks20(c){
- const seen=new Set()
- const mark=(e,col,r,cross)=>{
- if(!e||e.hp<=0||e.locked||seen.has(e)||seen.size>=4||!g.enemies.includes(e))return
- seen.add(e);bracket23(c,e.x,e.y,e.r+r,col,cross)
- }
- for(const b of g.shots)if(b.target)mark(b.target,b.aux?'#ff6351':'#dd99ff',8,true)
- if(g.gear.M&&g.reload<.36)for(const e of g.preview23||[])mark(e,'#ffae37',8+(reduced()?0:g.reload*31))
- if(g.cut>0&&g.fullCast)for(const e of g.enemies)mark(e,'#d598ff',7)
- for(const e of g.enemies)if(e.elite)mark(e,'#ffdb7d',6)
 }
 function threats23(c){
  let locked=false
@@ -2504,7 +2528,6 @@ function threats23(c){
 
 function arsenal20(c){
  const col=hues20[p]
- marks20(c)
  for(const b of g.shots)shot20(c,b)
  for(const f of g.impacts){
  const t=f.t/.23;if(f.evo29){impact30(c,f,t,reduced());continue}
@@ -2750,10 +2773,10 @@ function fields21(c){
  c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.end.x,f.end.y)
  c.strokeStyle=color;c.lineCap='round';c.lineWidth=width;c.stroke()
  }
- line(f.r*2,hot?col+'d9':'#ff39524d')
+ if(hot)line(f.r*2,col+'d9')
  if(!hot&&f.swing){c.fillStyle='#ec324325';c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.end.x,562);c.lineTo(200+71*f.swing,562);c.fill()}
- if(!hot)c.setLineDash([8,6])
- line(hot?f.r*.67:2,hot?'#ffffe9':'#ffb29f');c.setLineDash([])
+ if(hot)line(f.r*.67,'#ffffe9')
+ else lane45(c,f.x,f.y,f.end.x,f.end.y,f.r,v)
  if(f.kind===6&&hot&&!reduced()){
  c.beginPath();for(let i=0;i<=40;i++){
  const a=i/40,n=Math.sin(i*13+f.age*36)*5
@@ -2762,12 +2785,11 @@ function fields21(c){
  c.strokeStyle='#fff';c.lineWidth=2;c.stroke()
  }
  }else{
- circle(f.x,f.y,f.r,hot?col+'78':'#f5324b39',hot?col:'#ff666c',2)
- if(!hot){
- circle(f.x,f.y,f.r*(1-v),null,'#ffd695',1.6)
- c.fillStyle='#fff';c.textAlign='center';c.font='bold 13px monospace'
- c.fillText((f.delay-f.age).toFixed(1),f.x,f.y+5)
- }else stamp21(c,f.kind,f.x,f.y,f.r*1.7)
+ if(!hot)area45(c,f,v)
+ else{
+ circle(f.x,f.y,f.r,col+'78',col,2)
+ stamp21(c,f.kind,f.x,f.y,f.r*1.7)
+ }
  }
  }
  c.restore()
@@ -2801,9 +2823,7 @@ function badge21(c,e){
  c.strokeStyle='#ffdb69';c.lineWidth=2;c.beginPath();c.moveTo(x-7,y+5);c.lineTo(x,y);c.lineTo(x+7,y+5);c.stroke()
  }
  }
- if(e.leader&&e.leader.hp>0&&!reduced()){
- c.strokeStyle='#ffa05075';c.lineWidth=1;c.setLineDash([3,5]);c.beginPath();c.moveTo(e.x,e.y);c.lineTo(e.leader.x,e.leader.y);c.stroke();c.setLineDash([])
- }
+
 }
 function armor21(c,b){
  const e=b.core
@@ -2825,17 +2845,17 @@ function warn21(c){
  const b=g.boss,a=b?.ult
  if(g.collapse||g.entry)return
  let msg='',col='#ffca66'
- if(a){msg=(a.delay>a.age?'WARNING   '+(a.delay-a.age).toFixed(1)+'   ':'')+ultNames[s];col='#ff9284'}
+ if(a){msg=ultNames[s];col='#ff9284'}
  else if(b?.vulnerable21>0) {msg='핵 노출   × 1.5';col='#62ffef'}
  else if(g.enemyNote?.t>0)msg=g.enemyNote.text
- else if(b?.last26>0&&!b.notice)msg='핵 잠금 · '+b.last26.toFixed(1)+'초';else if(b?.fury26&&!b.notice)msg='광폭화 · 공격 간격 단축';else if(g.frost>0)msg='빙결 · 이동 속도 감소'
+ else if(b?.last26>0&&!b.notice)msg='핵 잠금 · 탄막 회피';else if(b?.fury26&&!b.notice)msg='광폭화 · 공격 간격 단축';else if(g.frost>0)msg='빙결 · 이동 속도 감소'
  if(!msg)return
  c.save();const y=g.y<126?506:41
  c.fillStyle='#0b0d20f2';c.fillRect(66,y,268,28)
  c.fillStyle=col;c.fillRect(66,y,3,28);c.fillRect(331,y,3,28)
  c.textAlign='center';c.font='bold 15px Malgun Gothic';c.fillText(msg,200,y+19)
  if(a&&a.age<a.delay){
- c.fillStyle='#081526ed';c.fillRect(66,y+28,268,21);c.fillStyle='#fff';c.font='bold 13px Malgun Gothic';c.fillText(escape21[s],200,y+43)
+ c.fillStyle='#ffbb55';c.fillRect(66,y+25,268*a.age/a.delay,3);c.fillStyle='#081526ed';c.fillRect(66,y+28,268,21);c.fillStyle='#fff';c.font='bold 13px Malgun Gothic';c.fillText(escape21[s],200,y+43)
  }
  c.restore()
 }
@@ -2854,7 +2874,7 @@ const route25=[
 ['침몰한 미래도시','심해군주 크라켄','가라앉은 송신탑','바닷속 연구소가 대피 신호를 복제하고 있다. 촉수에 붙은 포대를 제거하라.','해저 입구|산호 광장|침수 도로|수중 연구소|심해 둥지','잠항정 해무','촉수','양옆 촉수의 붉은 궤적을 회피','심해 포박','바깥 기뢰를 피해 안쪽으로','잠망경','진짜 신호를 찾았어요. 저 안쪽이에요.','청새치|집게발|가시복|홍어|문어포|갑각선'],
 ['사막 군사기지','거대전차 베히모스','모래 속 궤도','연구소 동력선이 사막으로 이어진다. 장거리 포격이 시작되기 전에 전차를 멈춰라.','모래 능선|수송 도로|격납고|포격 진지|기갑 사령부','장갑차 사구','박격포','포격 원을 한쪽에 모으고 반대로 이동','초토화','세 곳의 포격 표식을 회피','박격','모래가 걷힌다. 두 포신을 노려요.','모래칼|복선차|지뢰륜|사막날개|곡사포|사철차'],
 ['성층권 공중함대','공중항모 아르카','하늘의 활주로','전차가 쏘아 올린 좌표는 이동식 공항이다. 함재기 출격을 차단하고 통신기를 회수하라.','새벽 운해|부유 부두|비행 요새|항모 편대|상공 활주로','경항모 홍조','함재기','호위기를 먼저 제거','갑판 일제사','세로 포격선 사이로 진입','출격','활주로 불빛이 켜졌어요. 함재기 접근!','날쌘매|쌍미익|풍선뢰|홍익|적창|비행갑판'],
-['궤도 우주정거장','궤도병기 이클립스','검은 태양','통신기에서 위성 병기의 다음 표적이 확인됐다. 지상으로 향한 조준선을 끊어라.','저궤도|태양광 패널|우주 도크|운석 지대|식의 중심','관측위성 삭','궤도포','위성 레이저의 점선에서 이탈','일식 광선','대각선 광선을 피해 측면으로','관측','행성 그림자 뒤에 균열이 있어요.','광편|쌍축|성환|집광익|직사광|관측선'],
+['궤도 우주정거장','궤도병기 이클립스','검은 태양','통신기에서 위성 병기의 다음 표적이 확인됐다. 지상으로 향한 조준선을 끊어라.','저궤도|태양광 패널|우주 도크|운석 지대|식의 중심','관측위성 삭','궤도포','위성 레이저의 경계선에서 이탈','일식 광선','대각선 광선을 피해 측면으로','관측','행성 그림자 뒤에 균열이 있어요.','광편|쌍축|성환|집광익|직사광|관측선'],
 ['차원의 균열','심연의 지배자 아비스','귀환 좌표','모든 조종 신호가 균열에서 울려 나온다. 양쪽 결정을 파괴하고 핵을 봉인해 귀환로를 열어라.','별무덤|자수정 협곡|부유 파편|왜곡 지대|심연의 핵','파수꾼 잔향','반전','반대편에 생기는 보라색 표식 주의','공간 붕괴','회전 탄막의 틈을 따라 이동','왜곡','귀환 신호를 고정했어요. 이제 끝내죠.','흑침|분열익|결정뢰|공허날개|파열창|흑요함']]
 const hue25=['#73baff','#32fbd2','#ffbd52','#ff7264','#96dbff','#ed84ff']
 const slot25=(j,b)=>j>=6?18+(j-6)*2+Number(b):1+j+(j>=3?3:0)+(b?3:0)
