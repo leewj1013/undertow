@@ -1,0 +1,30 @@
+{
+  "name": "역조 — UNDERTOW",
+  "short_name": "역조",
+  "lang": "ko",
+  "description": "해온 구조 비행대의 탄막 슈팅 게임",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./?v=40",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#050911",
+  "theme_color": "#081526",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

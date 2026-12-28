@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>역조 — UNDERTOW / 캠페인</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>역조 — UNDERTOW / 캠페인</title><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#081526"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="역조"><link rel="icon" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="stylesheet" href="game.css">
 <style>.route15 span{grid-template-columns:repeat(6,1fr)!important}.route15 i{min-width:0;max-width:12.8cqw}.tabs button{padding:6px 3px;font-size:13px;word-break:keep-all}@media(max-width:760px){.tabs button{flex-basis:29%!important}.tools select{max-width:41vw}}.tabs{display:flex!important;flex-wrap:wrap}.tabs button{flex:1 0 14%}.fleet{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))!important}#world{overflow:auto}.flex .active{color:#76ffed;border-color:#76ffed}#missions{overflow-y:auto;max-height:92dvh}#missions h4{margin:14px 0 9px;color:#ffdb86}.secret27{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}.secret27 button{display:flex;align-items:center;text-align:left;gap:10px;padding:8px;background:#11263d}.secret27 button:disabled{opacity:1;background:#0a192a;color:#c4d4de}.secret27 button:disabled img{opacity:.62}.secret27 img{width:48px;height:52px;object-fit:cover;border-radius:5px}.secret27 span{flex:1}.secret27 small{display:block;margin:5px 0;font-size:12px;letter-spacing:0;color:#bdd1dd}.secret27 progress{height:6px;width:100%;accent-color:#5afddb}.secret27 strong{font-size:11px;color:#ffd37f}#missions details{font-size:13px;color:#a7dce2}.cards.solo27{grid-template-columns:minmax(0,1fr)!important;justify-items:center}.solo27 .card{width:32%!important;min-width:200px}.fleet16{grid-template-columns:repeat(4,1fr)}@media(max-width:740px){.secret27{grid-template-columns:1fr}.solo27 .card{width:100%!important}.fleet16{grid-template-columns:repeat(2,1fr)}}
 .cards.solo27{display:grid;justify-content:center}.solo27 .card{width:34%!important}@media(max-aspect-ratio:1/1){.solo27 .card{width:100%!important}}.secret27 b{word-break:keep-all;font-size:14px}
@@ -179,6 +179,424 @@ body:has(.title,.pick) .tools select{max-width:46cqw}
 #dock .tabs16{grid-template-columns:repeat(3,1fr)}#dock .tabs16 button:last-child{grid-column:span 2}
 }
 
-</style><body><section id="load22" role="status"><em>해온 구조 비행대　/　34</em><h1>UNDERTOW</h1><progress value="0" max="43"></progress><p>출격 준비 중　0%</p><button hidden onclick="location.reload()">다시 불러오기</button></section><main inert><header><span><b>UNDERTOW</b>　/　해온 구조 비행대</span><div class="tools"><button id="dockOpen">격납고</button><button id="wide15">전체화면</button><button id="book">도감</button><button id="mute" aria-label="음소거">소리 켬</button><button id="settings">설정</button><select id="level" aria-label="난이도"><option>쉬움</option><option selected>보통</option><option>어려움</option><option>전문가</option><option>극한</option><option>지옥</option><option>심연</option></select><select aria-label="스테이지 선택" id="stage"><option>캠페인　 /　전체 항로</option><option>훈련　 /　잠긴 구도심</option><option>훈련　 /　해상 풍력단지</option><option>훈련　 /　해온 대수문</option><option>보스 연습　 /　너울</option><option>보스 연습　 /　집게등</option><option>보스 연습　 /　이무기</option><option>훈련　 /　유빙 해협</option><option>훈련　 /　화산 공업항</option><option>훈련　 /　천공 요새</option><option>보스 연습　 /　백야</option><option>보스 연습　 /　불가살</option><option>보스 연습　 /　일륜</option><option>무한 모드</option><option>보스 러시</option><option>도전 · 무결점 비행</option><option>도전 · 연쇄 격추</option><option>도전 · 침묵의 날개</option></select></div></header>
-<dialog id="missions" aria-label="특별 작전"></dialog><dialog id="dock" aria-label="격납고"></dialog><dialog id="world" aria-label="항로 지도"></dialog><dialog id="codex" aria-label="해온 항로 도감"></dialog><dialog id="prefs"><form method="dialog"><small>OPTIONS</small><h3>게임 설정</h3><p>일반전 · 역광 비행<br>보스전 · 수문 경보</p><label>음악 <input type="range" id="music" value="35"></label><label>효과음 <input type="range" id="effects" value="50"></label><label>간소화된 연출 (흔들림·슬로모션 끄기) <input type="checkbox" id="reduce"></label><p>극한 이상에서는 무적 중 스치기 충전이 중단됩니다. 지옥과 심연은 직전 난이도의 캠페인 06을 완료하면 열립니다.</p><button class="go">닫기</button></form></dialog><div id="app"></div><nav></nav></main>
-<script src="game.js?v=34"></script></body></html>
+
+#zone35,#hull35,#tools35{display:none}
+@media (max-aspect-ratio:1/1),(max-height:500px) and (max-width:1000px),(pointer:coarse) and (max-width:1366px){
+body:has(.play){--safeH:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));--safeW:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;background:radial-gradient(ellipse at center,#132d47,#030a15)}
+body main:has(.play) header{display:none}
+body main:has(.play){--hud:clamp(76px,10.6dvh,104px);--deck:clamp(60px,9dvh,90px);--fh: min(calc(var(--safeH) - var(--hud) - var(--deck)),calc(var(--safeW)*1.405));width:calc(var(--fh)/1.405)!important}
+body #app:has(.play){height:calc(var(--fh) + var(--hud) + var(--deck));width:100%;aspect-ratio:auto;border:0}
+#app .play{grid-template-columns:100%;grid-template-rows:var(--hud) var(--fh) var(--deck);background:#091528}
+#app .play .field{width:100%;height:100%;box-shadow:none}
+#app .play aside{display:grid;min-height:0;min-width:0;align-items:center;gap:0;background:linear-gradient(115deg,#132a41,#071426);padding:4px 9px}
+#app .play aside>*{display:none}
+#app .play aside:first-child{grid-template-columns:1.1fr 1fr 1.5fr;grid-template-rows:1fr 1fr;border-bottom:1px solid #39727c}
+#app .play aside:first-child>div.mobile:first-of-type,#app .play aside:first-child>div:has(#score){display:block;grid-column:1;grid-row:1;text-align:left;padding:0;white-space:nowrap}
+#app .play aside small{font-size:10px;color:#9dbacf;letter-spacing:.06em}
+#app .play #score{font:bold clamp(14px,4cqw,20px)/1.05 monospace;color:#ffda89}
+#app .play #zone35{display:block;grid-row:1;grid-column:3;text-align:left;color:#91b7d3;font:bold clamp(11px,3cqw,15px) monospace}
+#app .play #hull35{display:grid;justify-content:center;gap:4px;grid-column:2;grid-row:1}
+#hp35{font:700 clamp(13px,4cqw,20px)/1 Arial,sans-serif;color:#ff8590;min-width:50px;text-align:center;white-space:nowrap}
+#shield35{display:flex;gap:3px;transform:skewX(-14deg)}
+#shield35 i{height:5px;flex:1;background:#354e69}
+#shield35 i.on{background:#6fbdff;box-shadow:0 0 5px #439eff88}
+#app .play #charge{display:block;grid-row:2;grid-column:3;margin:0;padding:0;border:0;width:100%;min-width:0;color:#77eadd}
+#app .play #charge label{font-size:clamp(11px,3cqw,15px);display:flex;justify-content:space-between;letter-spacing:0;white-space:nowrap}
+#app #charge .bar{height:7px;margin-top:4px;position:relative;background:#293f56}
+#app #charge .bar:after{content:'';position:absolute;left:50%;top:0;height:100%;width:2px;background:#071426}
+#app #charge.full35,#app #charge.full35 b{color:#ffda80}
+#app #charge.full35 .bar i{background:#ffcb64}
+#app .play aside .kit{grid-column:1/3;grid-row:2;display:flex;justify-content:space-between;gap:0;padding:0 12px 0 0}
+#app .play .kit div{display:flex;flex-direction:row;align-items:center;gap:3px;font-size:clamp(11px,3.1cqw,16px);margin:0;letter-spacing:0;white-space:nowrap}
+#app .play .kit div span{display:none}
+#app .play .kit div b{margin:0;color:#f2f8ff;font-size:0}
+#app .play .kit div b:after{content:attr(data-value);font:bold clamp(13px,3.6cqw,17px) monospace}
+#app .play .kit div strong{font-size:inherit;min-width:1.4em;text-align:center}
+#app .play aside #got:not(:empty),#app .play aside #radio14:not([hidden]){display:block;position:absolute;pointer-events:none;z-index:2;font-size:12px;line-height:1.4;background:#08192eeb;left:4%;top:calc(var(--hud) + 6px);padding:5px;max-width:92%;min-height:0}
+#app .play aside #radio14:not([hidden]){top:calc(var(--hud) + 38px);width:92%}
+#app .play aside:last-child{grid-template-columns:1fr 1.35fr 1.75fr;gap:7px;border-top:1px solid #336272}
+#app .play aside #clock{display:block;width:auto;font:700 clamp(12px,3.7cqw,18px)/1.2 monospace;white-space:normal;text-align:center;padding:0}
+#app .play aside button.mobile{display:block;min-height:44px;height:80%;max-height:68px;font-size:clamp(13px,3.6cqw,18px);padding:0 3px;letter-spacing:0;white-space:nowrap;border-radius:7px}
+#app .play #cast{background:#183852;color:#b9d8e8;border:1px solid #467285;opacity:1}
+#app .play #cast.ready{color:#031c25;background:#61f0d8;border-color:#b0fff6}
+#app .play #cast.full35{background:linear-gradient(110deg,#ffe29a,#ffb853);color:#241501;border-color:#ffecb9;box-shadow:0 0 14px #ffb23542}
+#app .play #pause{position:absolute;right:6px;top:0;z-index:3;width:48px;height:44px;font-size:0;border:0;background:none;color:#ccedff}
+#app .play #pause:after{content:"Ⅱ";font:bold 20px Arial}
+#app .play:has(#veil:not([hidden])) #pause:after{content:"▶"}
+#app .play #veil:not([hidden]){display:flex;flex-direction:column;justify-content:safe center;align-items:center;overflow:auto;padding:10px 6px;gap:9px;font-size:12px;line-height:1.5;z-index:5;background:#04132df5}
+#app #veil h3{font-size:20px}
+#app #veil>br{display:none}
+#app #veil p{font-size:11px;line-height:1.55;letter-spacing:-.035em;margin:0}
+#app #veil button{font-size:13px;min-height:44px;padding:4px 6px;margin:0}
+#app #veil>button{width:80%}
+#app #tools35{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:100%}
+#app #tools35 button{font-size:12px;padding:2px}
+#app .play #alert14 button{min-height:44px;font-size:14px}
+@media (orientation:landscape){
+#app .play #zone35{color:#74eddf;font-size:14px}
+body main:has(.play){--fh:min(var(--safeH),calc((var(--safeW) - 240px)*1.405));width:var(--safeW)!important}
+body #app:has(.play){height:var(--fh)}
+#app .play{grid-template-columns:1fr calc(var(--fh)/1.405) 1fr;grid-template-rows:100%}
+#app .play aside:first-child,#app .play aside:last-child{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,3dvh,28px);padding:6px;border:0}
+#app .play aside:first-child>div:has(#score){text-align:center}
+#app .play #charge{max-width:170px}
+#app .play .kit div{font-size:13px}
+#app .play aside .kit{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+#app .play #charge label{font-size:13px}
+#app .play aside:last-child{padding-top:46px}
+#app .play aside button.mobile{width:90%;max-width:190px;flex:0 0 16%;font-size:14px}
+#app .play aside #got:not(:empty),#app .play aside #radio14:not([hidden]){left:1%;width:calc((100% - var(--fh)/1.405)/2 - 2%);top:2%}
+#app .play aside #radio14:not([hidden]){top:auto;bottom:0}
+#app .play #veil:not([hidden]){position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);gap:6px}
+#app #veil>button,#app #tools35{max-width:360px}
+#app #veil p{display:none}
+}
+}
+
+
+#prefs .touch36{margin:14px 0;padding:12px 0;border-block:1px solid #344963}
+#prefs .touch36 label{margin:0;align-items:center;gap:8px;font-size:14px}
+#prefs #read36{color:#68f5da;font-weight:bold}
+#prefs #gain36{width:100%;margin:0;min-height:40px;accent-color:#65efd8}
+#prefs #lift36{width:22px;height:22px;accent-color:#65efd8}
+#prefs .touch36 p{margin:6px 0 0;color:#bad0df;font-size:12px;line-height:1.5;word-break:keep-all}
+@media (max-aspect-ratio:1/1),(max-height:500px) and (max-width:1000px),(pointer:coarse) and (max-width:1366px){
+#app .play aside:last-child{grid-template-columns:1fr 1fr 1fr;justify-items:center;gap:3px;padding:2px 9px}
+#app .play #precision{grid-area:1/1;min-width:82px;width:90%;max-width:145px;height:68%;border-radius:14px;touch-action:none}
+#app .play aside #clock{grid-area:1/2;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%;gap:5px;touch-action:none;color:#ffdc95}
+#app .play aside #clock:after{content:'‹  이동  ›';font:700 12px sans-serif;color:#a5c6dc;white-space:pre}
+#app .play #cast{--size:min(86px,calc(var(--deck) - 6px));--tone:#61ffe4;grid-area:1/3;position:relative;isolation:isolate;flex:none;width:var(--size);height:var(--size);max-height:none;border-radius:50%;border:0;letter-spacing:-.05em;touch-action:none;white-space:normal;word-break:keep-all;padding:5px;font-size:clamp(11px,1.65dvh,15px);color:#d5e4ef;background:conic-gradient(from 0deg,var(--tone) var(--ring,0%),#38556e 0);box-shadow:0 0 0 1px #45647b}
+#app .play #cast:before{content:'';position:absolute;inset:4px;border:2px solid #081623;border-radius:50%;background:#19354a;z-index:-1}
+#app .play #cast.ready{color:#05202a;box-shadow:0 0 13px #43fce642}
+#app .play #cast.ready:before{background:linear-gradient(135deg,#aefff0,#3fdac8)}
+#app .play #cast.full35{--tone:#ffdc85;box-shadow:0 0 16px #ffbe4a65;color:#301900}
+#app .play #cast.full35:before{background:linear-gradient(135deg,#fff2ae,#ffaf43)}
+#app .play #cast:active:not(:disabled){transform:scale(.95)}
+#app .play #cast,#app .play #precision{-webkit-touch-callout:none;user-select:none}
+@media (orientation:landscape){
+#app .play aside:last-child{padding-top:38px;gap:8px}
+#app .play #cast{--size:clamp(64px,22dvh,106px);font-size:14px}
+#app .play aside #clock{height:18%;min-height:45px}
+#app .play #precision{height:48px}
+}
+}
+
+@media(max-width:520px),(max-height:500px){
+#prefs{padding:14px;max-height:94dvh}
+#prefs form>label{margin:10px 0;font-size:13px}
+#prefs form>p{font-size:12px;line-height:1.4;margin:9px 0}
+#prefs .touch36{padding:8px 0;margin:8px 0}
+#prefs form>button{position:sticky;bottom:0;min-height:44px;padding:6px;width:100%;font-size:14px}
+#prefs small{display:none}
+#prefs h3{font-size:19px}
+}
+
+#app .roster37,#app .arrow37,#app .number37{display:none}
+@media(max-aspect-ratio:1/1),(max-height:500px) and (max-width:1000px){
+body:has(.title,.pick){--height37:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body main:has(.title,.pick){width:min(100%,100vw,580px);height:min(var(--height37),1050px);min-height:540px;display:grid;grid-template-rows:84px 1fr;grid-template-columns:minmax(0,1fr)}
+body:has(.title,.pick) header{margin:0;padding:4px 7px;display:block}
+body:has(.title,.pick) header>span,body:has(.title,.pick) main>nav{display:none}
+body:has(.title,.pick) header .tools{display:grid;width:100%;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:36px 36px;gap:4px}
+body:has(.title,.pick) header .tools>*{min-width:0;height:100%;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(11px,3cqw,14px);grid-column:span 2;letter-spacing:0}
+body:has(.title,.pick) header .tools #dockOpen{grid-column:span 4}
+body:has(.title,.pick) .tools select,body:has(.title,.pick) .tools #stage{grid-column:span 6;width:100%;max-width:none;padding-left:7px;font-size:12px}
+body main #app:has(.title,.pick){aspect-ratio:auto;width:100%;height:100%;min-height:0;border:none;container-type:size}
+#app:has(.title) .cover{background-position:59% center}
+#app:has(.title) .shade15{background:linear-gradient(0deg,#040d1b 4%,#051426eb 21%,#06122877 53%,transparent 77%),linear-gradient(65deg,#040d1a9e,transparent 55%)}
+#app .title{inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5% calc(94px + 3cqh);pointer-events:none}
+#app .callsign33{font-size:clamp(11px,3.1cqw,17px)}
+#app .title h1{font-size:min(23cqw,14cqh);margin:.8cqh 0 1.5cqh}
+#app .title h3{font-size:min(4.4cqw,3cqh);letter-spacing:.3em;margin:0 0 4cqh}
+#app .title .launch15{pointer-events:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .title .launch15 button{font-size:15px;min-height:44px;letter-spacing:.03em}
+#app .title .launch15 button.go{grid-column:span 2;font-size:18px;min-height:clamp(48px,7.4cqh,68px)}
+#app .route33{bottom:2cqh;padding:10px 13px;height:84px;left:5%;width:90%;font-size:13px}
+#app .route33 strong{font-size:17px;margin:5px 0 10px}
+#app .route33 small{font-size:12px}
+#app .steps33 i{height:5px}
+#app .continue16{left:5%;top:3%;font-size:12px;padding:9px 15px}
+#app:has(.pick){display:grid;grid-template-rows:minmax(0,1fr) auto}
+#app .pick{position:static;padding:0 3cqw 1.4cqh;display:grid;grid-template-rows:44px 44px minmax(0,1fr);gap:1.25cqh}
+#app .pick>.flex{display:flex;justify-content:space-between;gap:4px}
+#app .pick h2{font-size:clamp(16px,5cqw,23px);white-space:nowrap}
+#app .pick>.flex>button{font-size:12px;padding:0 8px;min-height:36px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#app .pick .wings18{display:none}
+#app .roster37{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#app .roster37 button{position:relative;padding:0;font-size:clamp(12px,3.4cqw,16px);color:#cedeef;background:#081526;border-color:#2a4058}
+#app .roster37 button[aria-pressed=true]{background:var(--pilot);color:#041527;border-color:var(--pilot)}
+.roster37 i{position:absolute;right:3px;top:6px;background:#ffca71;width:7px;height:5px;border-radius:1px}
+.roster37 i:before{content:'';position:absolute;left:1px;top:-4px;border:1px solid #ffca71;border-radius:4px;width:3px;height:5px}
+.roster37 [aria-pressed=true] i{filter:brightness(.2)}
+#app .pick .cards{--info37:clamp(151px,26cqh,225px);display:block;margin:0;position:relative;min-height:0;height:100%;touch-action:pan-y pinch-zoom;user-select:none}
+#app .pick .cards .card:not(.active){display:none}
+#app .pick .cards .card.active{padding:0;width:100%!important;height:100%;display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) var(--info37);margin:0;text-align:left;overflow:hidden;touch-action:pan-y pinch-zoom}
+#app .pick .card.active:before{display:none}
+#app .pick .cards .card .portrait{aspect-ratio:auto;width:100%;height:100%;background-size:370% auto;background-position:98% 82%!important}
+#app .pick .cards .card .portrait.new18{background-position:50% 38%!important}
+#app .pick .cards .card .info{padding:clamp(7px,1.7cqh,17px) 4cqw;min-height:0}
+#app .pick .card .thumb{width:21cqw;height:calc(var(--info37)*.43);object-fit:contain;right:4cqw;top:1cqh}
+#app .pick .cards .info small{font-size:clamp(11px,1.9cqh,15px)}
+#app .pick .cards .info h3{font-size:clamp(20px,3.6cqh,30px);margin:2px 0;color:var(--pilot);line-height:1.19}
+#app .pick .card .info p{font-size:clamp(12px,2cqh,16px);line-height:1.25;margin:2px 0}
+#app .pick .card .metrics{padding:1cqh 0 0;margin:1cqh 0 0}
+#app .pick .metrics div,#app .pick .metrics b{font-size:clamp(12px,2cqh,16px);line-height:1.55}
+#app .pick .info .ready33,#app .pick .info .lock18{display:none}
+#app .arrow37,#app .number37{display:block;position:absolute;background:#021024c9;color:white}
+#app .arrow37{top:calc((100% - var(--info37))/2);transform:translateY(-50%);width:44px;height:50px;font:32px/1 Arial;padding:0;border-color:#ffffff44}
+.prev37{left:4px}.next37{right:4px}
+#app .number37{bottom:calc(var(--info37) + 5px);right:7px;padding:4px 8px;font:bold 12px monospace;pointer-events:none}
+#app .pick+footer{position:static;display:grid;grid-template-columns:1fr 1.7fr;gap:6px;padding:7px 3cqw 10px;align-items:center}
+#app .pick+footer>p,#app .pick+footer .unlock19{grid-column:1/-1;grid-row:1;margin:0;min-height:30px;font-size:clamp(12px,3.25cqw,16px);line-height:1.4;word-break:keep-all;text-align:center}
+#app .pick+footer .unlock19{display:flex;flex-wrap:wrap;justify-content:center;color:#ffd284;gap:5px}
+#app .pick+footer .unlock19 span{display:block}
+#app .pick+footer .unlock19 button{font-size:12px;min-height:36px;padding:0 8px}
+#app .pick+footer>button{min-height:44px;font-size:15px;padding:0}
+@media(max-height:650px){
+#app .pick{gap:4px;grid-template-rows:38px 40px minmax(0,1fr)}
+#app .pick .cards{--info37:144px}
+#app .pick+footer{padding-block:4px}
+#app .pick .metrics div,#app .pick .metrics b{line-height:1.4}
+}
+
+#app .pick+footer>p{max-width:none;width:100%;align-content:center}
+#app .pick .cards .card .portrait:not(.new18){container-type:size;background:none;overflow:hidden;position:relative}
+#app .pick .portrait:not(.new18):after{content:"";position:absolute;--sheet:max(373cqw,418cqh);width:var(--sheet);height:calc(var(--sheet)*2/3);background:var(--face) center/100% 100%;top:50%;left:50%;transform:translate(-83.7%,-77%)}
+#app .pick [data-pilot="1"] .portrait:after{transform:translate(-84.6%,-76%)}
+#app .pick [data-pilot="2"] .portrait:after{transform:translate(-82.7%,-72%)}
+#app .pick .cards .card[data-pilot="6"] .portrait.new18{background-position:50% 28%!important}
+@media(orientation:landscape), (min-aspect-ratio:3/4) and (max-height:650px){
+body main:has(.title,.pick){width:100%;height:var(--height37);min-height:310px;grid-template-rows:44px 1fr}
+body:has(.title,.pick) header .tools{grid-template-columns:1.5fr 1fr .7fr .93fr .7fr 1.7fr 2.1fr;grid-template-rows:36px}
+body:has(.title,.pick) header .tools>*:is(button,select),body:has(.title,.pick) header .tools #stage,body:has(.title,.pick) header .tools #dockOpen{grid-column:auto;font-size:11px}
+#app .pick{padding:0 2% 4px;grid-template-rows:42px minmax(0,1fr);grid-template-columns:39% 1fr;gap:6px}
+#app .pick h2{font-size:16px}
+#app .pick>.flex>button{font-size:11px}
+#app .pick .cards{grid-column:1/-1}
+#app .pick .cards .card.active{grid-template-rows:100%;grid-template-columns:42% 58%}
+#app .pick .cards .card .info{padding:6px 15px}
+#app .pick .cards .info .thumb{height:45%;width:20%;right:5%}
+#app .arrow37{top:50%;width:38px;height:44px}
+#app .next37{right:calc(58% + 3px)}
+#app .number37{right:calc(58% + 5px);bottom:4px}
+#app .pick+footer{display:flex;gap:6px;justify-content:space-between;padding:5px 2%}
+#app .pick+footer button,#app .pick+footer>button{font-size:13px;padding:0 11px}
+#app .pick+footer>p,#app .pick+footer .unlock19{font-size:12px;flex:1}
+#app .title{width:49%;justify-content:center;padding:0 3%}
+#app .title h1{font-size:21cqh}
+#app .title h3{font-size:4.5cqh;margin-bottom:5cqh}
+#app .callsign33{font-size:11px}
+#app .title .launch15 button{font-size:13px;padding:0}
+#app .title .launch15 button.go{font-size:16px}
+#app .route33{width:44%;left:auto;right:3%;bottom:6%}
+#app .continue16{left:auto;right:3%;top:6%;width:44%}
+}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:1000px),(min-aspect-ratio:3/4) and (max-aspect-ratio:1/1) and (max-height:650px){
+#app .pick .cards .card .info{height:100%;display:flex;flex-direction:column;justify-content:center}
+#app .pick .cards .info .thumb{height:56px;top:calc(50% - 60px);width:19%}
+#app .pick .cards .info .metrics{padding-top:5px;margin-top:6px}
+#app .pick .cards .metrics div,#app .pick .cards .metrics b{font-size:clamp(12px,3.55dvh,16px)}
+#app .pick .cards .info h3{font-size:clamp(18px,5.4dvh,24px)}
+#app .pick .cards .info p{font-size:12px}
+}
+@media (max-height:360px) and (orientation:landscape) and (max-width:1000px){
+#app .pick+footer .unlock19{flex-wrap:nowrap}
+#app .pick .cards .info .thumb{height:43px;top:6px}
+#app .pick .cards .info .metrics{padding-top:2px;margin-top:2px}
+}
+
+#dock .compact38,#world .compact38{display:none}
+#dock .panel38{display:contents}
+@media (max-width:700px),(max-height:500px) and (max-width:1000px),(pointer:coarse) and (max-width:1024px){
+body:has(:is(#dock,#world)[open]){overflow:hidden}
+:is(#dock,#world)[open]{display:flex;flex-direction:column;gap:8px;--pad:clamp(8px,2.8vw,16px);width:min(96vw,780px);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 8px);height:min(95dvh,820px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px);padding:var(--pad);overflow:hidden;border-radius:12px;font-size:14px}
+:is(#dock,#world) .heading33{flex:none;height:42px;gap:5px}
+:is(#dock,#world) .heading33 h3{font-size:18px;white-space:nowrap}
+:is(#dock,#world) .heading33 button{height:42px;min-width:48px;padding:0 8px;font-size:13px}
+#dock .heading33 strong{font-size:12px;text-align:right;word-break:keep-all;letter-spacing:-.04em}
+#dock .compact38,#world .compact38{display:inline}
+#dock .tabs16 button span:first-child,#dock .fleet16 .long38{display:none}
+#dock .tabs16{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.4fr;gap:3px;margin:0}
+#dock .tabs16 button,#dock .tabs16 button:last-child{grid-column:auto;font-size:13px;height:44px;padding:0;white-space:nowrap}
+#dock .panel38{display:block;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#425975 transparent}
+#dock :is(.fleet16,.fleet29){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0 0 10px}
+#dock :is(.fleet16,.fleet29) button{padding:4px 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:58px;font-size:clamp(11px,3vw,14px);white-space:nowrap}
+#dock :is(.fleet16,.fleet29) img{height:clamp(28px,5dvh,47px);object-fit:contain;width:94%;margin:0}
+#dock .fleet16 button .compact38{font-size:inherit}
+#dock .fleet16 button.active,#dock .fleet29 button[aria-pressed=true]{border:1px solid #70f8e6;background:#123b42;color:#8affeb;box-shadow:inset 0 -3px #67f5e2}
+#dock .hangar33{display:block}
+#dock .bay33{display:grid;grid-template-columns:27% 1fr;grid-template-rows:1fr 42px;column-gap:7px;row-gap:2px;padding:6px 9px;margin-bottom:12px}
+#dock .bay33 small{display:none}
+#dock .bay33 img{grid-area:1/1/3/2;height:78px;width:100%}
+#dock .bay33 h3{font-size:18px;text-align:left;grid-area:1/2}
+#dock .bay33 p{grid-area:1/2;text-align:right;justify-self:end;font-size:12px;margin:0}
+#dock .bay33 button{padding:0 4px;height:42px;font-size:13px}
+#dock .hangar33 .bar{margin:6px 0}
+#dock .line16{gap:4px}
+#dock .hangar33 .line16{padding:7px 0}
+#dock .line16 span{font-size:12px}
+#dock .line16 button{flex:none;min-width:94px;min-height:44px;padding:0 6px;font-size:13px}
+#dock .line16.paid38{background:linear-gradient(90deg,#13514c88,transparent);color:#92ffe4}
+#dock .branch18 button{min-height:46px;font-size:12px;padding:5px}
+#dock .branch18{font-size:12px;line-height:1.45}
+#dock .panel38 p{margin:8px 0;font-size:12px;line-height:1.55;word-break:keep-all}
+#dock .save16{line-height:1.5;padding-top:5px;font-size:11px}
+#dock .panel38 select{min-width:0;max-width:100%;font-size:13px;min-height:42px;padding:4px}
+#dock .filter19{display:flex;flex-wrap:wrap}
+#dock .filter19 select{flex:1 1 30%}
+#dock .routes29{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}
+#dock .routes29 section{display:grid;grid-template-rows:20px 27px auto minmax(60px,auto) minmax(60px,auto) 44px auto;gap:4px;padding:7px;align-content:start}
+#dock .routes29 section>small{font-size:11px;align-self:center}
+#dock .routes29 h3{font-size:clamp(15px,4vw,20px);margin:0}
+#dock .routes29 section>div{padding:3px 0 3px 5px;font-size:13px;letter-spacing:-.03em;word-break:keep-all;line-height:1.45}
+#dock .routes29 section>div small{font-size:11px;letter-spacing:-.02em}
+#dock .routes29 button.demo30{padding:0;margin:0;height:clamp(66px,12dvh,120px)}
+#dock .routes29 canvas{width:100%;height:100%;object-fit:contain}
+#dock .routes29 .demo30 ~ button{height:44px;font-size:13px;padding:0;margin:0}
+#dock .routes29 .demo30+div+div+button:enabled,#dock .line16 button:enabled{background:#ffce7c;color:#101b27;font-weight:800}
+#dock .routes29 .demo30 ~ button:disabled,#dock .line16 button:disabled{opacity:.74}
+#dock .demo30 span{font-size:11px}
+#world .tabs33{flex:none;gap:5px;margin:0}
+#world .tabs33 button{padding:0 2px;font-size:clamp(12px,3vw,15px);letter-spacing:-.04em;white-space:nowrap;min-height:44px}
+#world .chart15{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;min-height:0}
+#world .chart15 button{min-height:0;padding:0}
+#world .chart15 strong{font-size:clamp(13px,3.6vw,17px);left:7px;bottom:7px;text-shadow:0 1px 3px black}
+#world .chart15 span,#world .chart15 b{top:5px;padding:3px 6px;font-size:13px}
+#world .chart15 span{left:6px}
+#world .chart15 b{right:6px}
+#world .destination{flex:none;gap:4px;padding:7px;margin:0;height:clamp(74px,12dvh,100px)}
+#world .destination>div{min-width:0;flex:1}
+#world .destination small{font-size:11px;letter-spacing:-.02em;white-space:nowrap}
+#world .destination h3{font-size:clamp(15px,4vw,20px);white-space:nowrap;margin:3px 0}
+#world .destination p{font-size:12px;margin:0}
+#world .destination img{width:20%;height:100%}
+#world .destination strong{max-width:27%;font-size:12px;line-height:1.3;word-break:keep-all}
+#world .actions15{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#world .actions15 button,#world .season33{padding:0 3px;min-height:44px;font-size:14px;margin:0}
+#world .actions15 .compact38{color:#79ede1}
+#world .actions15 .go{grid-column:1/-1}
+#world .season33:disabled{font-size:12px;opacity:1;color:#a8b9ce;background:#0a1728;border:0;min-height:26px}
+@media(max-height:620px){
+:is(#world,#dock)[open]{gap:5px;padding:7px;height:98dvh}
+#world .chart15{gap:4px}
+#world .chart15 strong{bottom:4px}
+#world .actions15{gap:4px}
+#dock .routes29 section{padding:5px}
+}
+@media(orientation:landscape){
+#world[open]{display:grid;grid-template-columns:55% 1fr;grid-template-rows:42px minmax(0,1fr) auto auto;gap:6px}
+#world .heading33{grid-area:1/2}
+#world .tabs33{grid-area:1/1}
+#world .chart15{grid-area:2/1/5/2}
+#world .destination{grid-area:2/2;height:100%;min-height:0;align-self:center}
+#world .destination img{max-height:90px}
+#world .actions15{grid-area:3/2}
+#world .actions15 button{font-size:12px}
+#world .season33{grid-area:4/2}
+#dock .hangar33{display:grid;grid-template-columns:33% minmax(0,1fr);gap:12px}
+#dock .bay33{display:flex;flex-direction:column;gap:4px;align-self:start}
+#dock .bay33 button{width:100%}
+#dock .routes29 section{grid-template-rows:18px 22px auto 47px 47px 44px auto}
+}
+}
+@media (max-width:700px),(max-height:500px) and (max-width:1000px),(pointer:coarse) and (max-width:1024px){
+#dock .panel38{overflow-x:hidden}
+#dock .bar{transform:none}
+#dock .panel38>div.flex{gap:4px}
+#dock .panel38>div.flex select{flex:1}
+#dock .routes29 section{min-width:0}
+#dock .routes29 section>div{line-height:1.3}
+#dock .routes29 section>div small{display:block;margin-top:3px}
+#dock .routes29 section .demo30{align-self:start}
+#dock .fleet16 .compact38{line-height:1.15}
+#dock .heading33 strong{overflow-wrap:anywhere}
+#world .chart15 strong{max-width:calc(100% - 9px);overflow:hidden;text-overflow:ellipsis}
+#world .destination{min-width:0}
+#world .destination small{display:block;overflow:hidden;text-overflow:ellipsis}
+#world .destination h3{overflow:hidden;text-overflow:ellipsis}
+@media(max-height:670px) and (orientation:portrait){
+#dock .hangar33 .line16{padding:3px 0}
+#dock .branch18{margin:5px 0}
+#dock .branch18 div{margin-top:3px}
+#dock .branch18 button{padding:2px;line-height:1.5}
+#dock .bay33{display:flex;flex-direction:row;justify-content:space-between;gap:4px;margin-bottom:6px;padding:4px 6px}
+#dock .bay33 img{width:18%;height:48px}
+#dock .bay33 p{display:none}
+#dock .bay33 h3{font-size:15px}
+#dock .bay33 button{font-size:12px}
+#dock .routes29 section{grid-template-rows:15px 20px auto minmax(44px,auto) minmax(44px,auto) 44px auto;gap:3px}
+#dock .routes29 section>div{font-size:12px;padding-block:1px}
+#dock .routes29 button.demo30{height:60px}
+#dock .routes29 section>small{font-size:10px}
+#dock .lab29>p{font-size:11px;margin:4px 0}
+#dock .lab29 #notice30:not(:empty){padding:3px;font-size:12px}
+#dock :is(.fleet16,.fleet29){margin-bottom:6px}
+}
+@media(orientation:landscape) and (max-height:370px){
+#world .destination h3{font-size:15px}
+#world .destination{padding:4px}
+#world .destination small{font-size:10px}
+#world .destination p{font-size:11px}
+#world .chart15 strong{font-size:13px}
+#world .season33{font-size:12px}
+}
+}
+#install40{border:1px solid #305069;background:#07172a;padding:10px 12px;border-radius:6px;margin:10px 0}#install40>div{display:flex;align-items:center;justify-content:space-between}#install40 strong{font-size:14px;color:#97f6eb}#install40 button{min-height:40px;padding:6px 12px;font-size:13px;background:#68edd9;color:#071526}#prefs #install40 p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#c5dfeb;word-break:keep-all}#install40 [hidden]{display:none}</style><body><section id="load22" role="status"><em>해온 구조 비행대　/　40</em><h1>UNDERTOW</h1><progress value="0" max="43"></progress><p>출격 준비 중　0%</p><button hidden onclick="location.reload()">다시 불러오기</button></section><main inert><header><span><b>UNDERTOW</b>　/　해온 구조 비행대</span><div class="tools"><button id="dockOpen">격납고</button><button id="wide15">전체화면</button><button id="book">도감</button><button id="mute" aria-label="음소거">소리 켬</button><button id="settings">설정</button><select id="level" aria-label="난이도"><option>쉬움</option><option selected>보통</option><option>어려움</option><option>전문가</option><option>극한</option><option>지옥</option><option>심연</option></select><select aria-label="스테이지 선택" id="stage"><option>캠페인　 /　전체 항로</option><option>훈련　 /　잠긴 구도심</option><option>훈련　 /　해상 풍력단지</option><option>훈련　 /　해온 대수문</option><option>보스 연습　 /　너울</option><option>보스 연습　 /　집게등</option><option>보스 연습　 /　이무기</option><option>훈련　 /　유빙 해협</option><option>훈련　 /　화산 공업항</option><option>훈련　 /　천공 요새</option><option>보스 연습　 /　백야</option><option>보스 연습　 /　불가살</option><option>보스 연습　 /　일륜</option><option>무한 모드</option><option>보스 러시</option><option>도전 · 무결점 비행</option><option>도전 · 연쇄 격추</option><option>도전 · 침묵의 날개</option></select></div></header>
+<dialog id="missions" aria-label="특별 작전"></dialog><dialog id="dock" aria-label="격납고"></dialog><dialog id="world" aria-label="항로 지도"></dialog><dialog id="codex" aria-label="해온 항로 도감"></dialog><dialog id="prefs"><form method="dialog"><small>OPTIONS</small><h3>게임 설정</h3><section id="install40"><div><strong>역조　/　40</strong><button type="button" id="add40">설치 방법</button></div><p id="help40" hidden></p><p id="state40" role="status">오프라인 저장 확인 중</p><button type="button" id="retry40" hidden>다시 저장</button></section><p>일반전 · 역광 비행<br>보스전 · 수문 경보</p><label>음악 <input type="range" id="music" value="35"></label><label>효과음 <input type="range" id="effects" value="50"></label><div class="touch36"><label for="gain36">터치 감도 <output id="read36" for="gain36"></output></label><input id="gain36" type="range" min="1" max="5" step="1" value="3"><label>손가락 가림 보정<input id="lift36" type="checkbox" checked></label><p>기체 근처에서 위로 밀면 기체가 손가락보다 앞서 이동합니다. 하단 중앙에서도 조종할 수 있습니다.</p></div><label>간소화된 연출 (흔들림·슬로모션 끄기) <input type="checkbox" id="reduce"></label><p>극한 이상에서는 무적 중 스치기 충전이 중단됩니다. 지옥과 심연은 직전 난이도의 캠페인 06을 완료하면 열립니다.</p><button class="go">닫기</button></form></dialog><div id="app"></div><nav></nav></main>
+<script>(()=>{
+ const button=document.getElementById('add40'),hint=document.getElementById('help40'),state=document.getElementById('state40')
+ const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+ const installed=()=>navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches
+ let prompt40=null
+ function refresh(){
+  button.hidden=!!installed()
+  button.textContent=prompt40?'앱 설치':'설치 방법'
+  hint.textContent=apple?'Safari에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요.':'브라우저 메뉴에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택하세요. 설치 항목이 없으면 Chrome이나 Edge에서 열어 보세요.'
+ }
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt40=e;refresh()})
+ window.addEventListener('appinstalled',()=>{prompt40=null;hint.hidden=true;button.hidden=true})
+ button.onclick=async()=>{
+  if(!prompt40){hint.hidden=!hint.hidden;return}
+  const event=prompt40;prompt40=null
+  try{await event.prompt();await event.userChoice}catch{hint.hidden=false}
+  refresh()
+ }
+ refresh()
+ const retry=document.getElementById('retry40')
+ const fail=()=>{state.textContent='오프라인 저장 실패 · 연결과 저장 공간을 확인하세요.';retry.hidden=false}
+ function check(worker){
+  if(!worker)return
+  const channel=new MessageChannel()
+  channel.port1.onmessage=e=>{
+   state.textContent=e.data===40?'오프라인 플레이 준비 완료':'모든 게임 창을 닫고 다시 열면 업데이트됩니다.'
+   channel.port1.close()
+  }
+  worker.postMessage('version',[channel.port2])
+ }
+ async function register(){
+  retry.hidden=true
+  state.textContent='오프라인 저장 중 · 첫 저장에는 인터넷이 필요합니다.'
+  try{
+   const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+   function watch(){
+    const worker=reg.installing
+    if(worker)worker.addEventListener('statechange',()=>{
+     if(worker.state==='redundant')fail()
+     if(worker.state==='installed'&&reg.active)state.textContent='게임 창을 모두 닫고 다시 열면 업데이트됩니다.'
+    })
+   }
+   watch();reg.addEventListener('updatefound',watch)
+   if(reg.waiting)state.textContent='게임 창을 모두 닫고 다시 열면 업데이트됩니다.'
+   else if(reg.active)check(reg.active)
+   else if(!reg.installing)fail()
+   else navigator.serviceWorker.ready.then(r=>check(r.active))
+  }catch{fail()}
+ }
+ if('serviceWorker' in navigator&&isSecureContext){
+  retry.onclick=register
+  navigator.serviceWorker.addEventListener('controllerchange',()=>check(navigator.serviceWorker.controller))
+  register()
+ }else state.textContent='이 브라우저에서는 온라인으로 플레이할 수 있습니다.'
+})()
+</script><script src="game.js?v=40"></script></body></html>
