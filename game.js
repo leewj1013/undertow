@@ -266,6 +266,47 @@ function capture39(full,radius){
 }
 const compact39=matchMedia('(pointer:coarse),(max-aspect-ratio:1/1),(max-height:500px) and (max-width:1000px)')
 const ammo39=new Map()
+const focusKey43='undertow.visibility.43'
+const profiles43=[100,60,30]
+let view43={mode:compact39.matches?1:0}
+try{
+ const v=JSON.parse(localStorage.getItem(focusKey43))
+ if([0,1,2].includes(v?.mode))view43={mode:v.mode,opacity:v.opacity,enhance:v.enhance}
+}catch{}
+function apply43(save){
+ const v=view43
+ if(!Number.isInteger(v.opacity)||v.opacity<0||v.opacity>100||v.opacity%10)v.opacity=profiles43[v.mode]
+ if(typeof v.enhance!=='boolean')v.enhance=v.mode!==0
+ $('mode43'+v.mode).checked=true
+ $('desc43').textContent=['무전과 획득 정보, 점수 효과를 모두 표시합니다.','무전과 점수 효과를 숨기고 보급품은 아이콘으로 표시합니다.','무전, 획득 알림, 콤보와 필살기 연출을 숨깁니다.'][v.mode]
+ $('fx43').value=v.opacity
+ $('value43').textContent=v.opacity+'%'
+ $('contrast43').checked=v.enhance
+ ammo39.clear()
+ if(save){
+  try{localStorage.setItem(focusKey43,JSON.stringify(v))}catch{$('desc43').textContent+=' 이 기기에서는 설정이 저장되지 않습니다.'}
+  if(page===2&&g.paused)draw()
+ }
+}
+function preset43(mode){
+ view43={mode}
+ apply43(true)
+}
+for(const el of document.querySelectorAll('[name=visibility43]'))el.onchange=()=>preset43(+el.value)
+$('fx43').oninput=e=>{view43.opacity=+e.target.value;apply43(true)}
+$('contrast43').onchange=e=>{view43.enhance=e.target.checked;apply43(true)}
+$('reset43').onclick=()=>preset43(view43.mode)
+apply43(false)
+function accent43(c,x,y){
+ if(!view43.enhance)return
+ c.save()
+ c.beginPath();c.arc(x,y,7,0,Math.PI*2)
+ c.strokeStyle='#12051f';c.lineWidth=3.4;c.stroke()
+ c.strokeStyle='#ff8291';c.lineWidth=1.45;c.stroke()
+ c.beginPath();c.arc(x,y,3.4,0,Math.PI*2);c.fillStyle='#ffffee';c.fill()
+ c.restore()
+}
+
 let bloom39
 function sprite39(k,size){
  const key=k*32+size
@@ -276,11 +317,13 @@ function sprite39(k,size){
  a.width=a.height=edge*2
  const c=a.getContext('2d')
  c.setTransform(2,0,0,2,edge,edge)
+ c.beginPath();c.arc(0,0,7.7,0,Math.PI*2);c.fillStyle='#130b24';c.fill()
  c.beginPath();c.arc(0,0,6,0,Math.PI*2);c.fillStyle='#420824';c.fill()
  c.strokeStyle='#ff374f';c.lineWidth=1.3;c.stroke()
- stamp21(c,k,0,0,size)
- c.beginPath();c.arc(0,0,2.6,0,Math.PI*2);c.fillStyle='#fff7c4';c.fill()
- ammo39.set(key,a)
+ c.save();c.beginPath();c.ellipse(0,0,k===1?7.7:7.3,k===1?13:7.3,0,0,Math.PI*2);c.clip()
+ stamp21(c,k,0,0,size);c.restore()
+ c.beginPath();c.arc(0,0,3,0,Math.PI*2);c.fillStyle='#fffbd6';c.fill()
+ accent43(c,0,0);ammo39.set(key,a)
  return a
 }
 function paintSalvo39(c){
@@ -339,7 +382,7 @@ function draw(){
  c.restore()
  arsenal20(c);mark24(c)
  for(const f of g.fx){
- c.globalAlpha=1-f.age/.4;circle(f.x,f.y,3+f.size*f.age/.4,null,f.color,3)
+ c.globalAlpha=(1-f.age/.4)*view43.opacity/100;circle(f.x,f.y,3+f.size*f.age/.4,null,f.color,3)
  }
  c.globalAlpha=1
  paintDetails(c);paintBlasts(c)
@@ -347,15 +390,16 @@ function draw(){
  if(g.shield>0&&!reduced())c.globalAlpha=.64+.27*Math.sin(g.t*30)
  sprite(pilots[p][0]+'-ship',g.x,g.y,54);armor30(c);c.globalAlpha=1;hull31(c)
  circle(g.x,g.y,24,null,g.shield>0?'#80ffff':g.slow?'#fff':'#9bfcff77',g.shield>0?2:1)
- circle(g.x,g.y,4,'#fff','#081728',1.6)
+ 
  
  c.restore();c.font='bold 15px Malgun Gothic';c.textAlign='center'
- if(g.tip>0){c.fillStyle='#95ffff';c.fillText(mode().level>=4?'+4':'+5',g.x,g.y-31)}
+ if(!view43.mode&&g.tip>0){c.fillStyle='#95ffff';c.fillText(mode().level>=4?'+4':'+5',g.x,g.y-31)}
  if(g.boss?.mid)midHud(c);else if(campaign()&&!g.entry)paintHud(c)
- impactHud(c);warn21(c);buffs23(c);c.save();if(!reduced()&&g.kick>0)c.translate(Math.sin(g.t*113)*g.kick,Math.cos(g.t*89)*g.kick);threats23(c);paintSalvo39(c);c.restore()
+ impactHud(c);warn21(c);buffs23(c);
  if(!g.cut&&g.t<1.5&&!campaign()){
  c.fillStyle='#001229cf';c.fillRect(95,89,210,38);c.fillStyle='#b2fff6';c.fillText(g.flash>0?pilots[p][5]:special()?mission()[0]:'60초 동안 생존하세요',200,114)
  }
+ c.save();if(!reduced()&&g.kick>0)c.translate(Math.sin(g.t*113)*g.kick,Math.cos(g.t*89)*g.kick);threats23(c);danger42(c);c.restore()
  const set=(id,val)=>{if($(id).textContent!==val)$(id).textContent=val}
  if(special()&&!hidden27())missionHud(set);else if(campaign())campaignHud(set);else set('clock',g.t<1?'1:00':'0:'+String(Math.ceil(60-g.t)).padStart(2,'0'))
  
@@ -585,12 +629,22 @@ function paintBoss(c){
  if(dead){if(!e.power26&&!(s===11&&b.step26>=2))wreck(c,e,b.t-e.broken);continue}
  bossMark23(c,b,e)
  }
- for(const l of b.lasers){
- c.save()
- if(l.delay>0){c.setLineDash([7,7]);c.lineWidth=2;c.strokeStyle='#ff6d71';c.beginPath();c.moveTo(l.x,l.y);c.lineTo(l.x,562);c.stroke();c.fillStyle='#ff404447';c.fillRect(l.x-10,l.y,20,562)}
- else{c.fillStyle='#ff1648';c.fillRect(l.x-10,l.y,20,562);c.fillStyle='#fff5ca';c.fillRect(l.x-5,l.y,10,562)}
- c.restore()
+
+}
+function danger42(c){
+ function ray(x,y,r,warning){
+  c.fillStyle=warning?'#ffa62a40':'#310b23';c.fillRect(x-r,y,2*r,562)
+  if(warning){
+   c.setLineDash([8,5]);c.beginPath();c.moveTo(x,y);c.lineTo(x,562)
+   c.lineWidth=5;c.strokeStyle='#301522';c.stroke();c.lineWidth=2.5;c.strokeStyle='#ffcc56';c.stroke();c.setLineDash([])
+  }else{
+   c.fillStyle='#ff174b';c.fillRect(x-r+1,y,2*r-2,562);c.fillStyle='#fff8d6';c.fillRect(x-r*.42,y,r*.84,562)
+  }
  }
+ for(const e of g.enemies)if(!e.part&&(e.beamTime>0||e.warning>0&&(e.kind===7||e.kind===25)))ray(e.x,e.y,10,!(e.beamTime>0))
+ if(!g.entry&&!g.collapse&&g.boss)for(const l of g.boss.lasers)ray(l.x,l.y,14,l.delay>0)
+ circle(g.x,g.y,4,'#fff','#081728',1.6)
+ paintSalvo39(c)
 }
 function paintHud(c){
  const b=g.boss
@@ -608,7 +662,7 @@ function campaignHud(set){
  if(g.boss?.mid){set('clock','MID');set('hint',tactics[s]);return}
  const b=g.boss,left=Math.ceil((g.midDone?approach:60)-g.t)
  set('clock',b?('PHASE '+(b.step26+1)+'/5'):Math.floor(left/60)+':'+String(left%60).padStart(2,'0'))
- set('hint',!b?g.midDone?'최종 보스 접근 중 · '+areas[s][3]:'중간 보스 접근 중 · '+mids[s]:b.last26>0?'최후의 탄막을 피하세요. '+b.last26.toFixed(1)+'초 후 핵 잠금 해제':b.nodes.some(n=>n.power26&&n.hp>0)?'청록색 동력기 두 개와 남은 포대를 파괴하세요.':b.ult?escape21[s]:b.vulnerable21>0?'중앙 핵에 1.5배 피해를 줄 수 있습니다.':b.lasers.length?'붉은 점선에서 벗어나세요. 레이저는 반사할 수 없습니다.':s>=6&&!b.core.locked?'장갑 해제 · 중앙의 핵을 집중 공격하세요.':b.phase===3?rageTips[s]:s===0&&!b.nodes.some(n=>n.hp>0)?'양쪽 포대 파괴 완료! 중앙의 핵에 집중하세요.':s===1&&!b.nodes.some(n=>n.hp>0)?'집게 파괴 완료! 중앙 포격을 피해 핵을 노리세요.':s===2&&!b.core.locked?'장갑 해제! 이마의 황금색 핵을 공격하세요.':s===5&&!b.core.locked?'장갑 해제! 중앙 보석을 노리세요.':areas[s][4])
+ set('hint',!b?g.midDone?'최종 보스 접근 중 · '+areas[s][3]:'중간 보스 접근 중 · '+mids[s]:b.last26>0?'최후의 탄막을 피하세요. '+b.last26.toFixed(1)+'초 후 핵 잠금 해제':b.nodes.some(n=>n.power26&&n.hp>0)?'청록색 동력기 두 개와 남은 포대를 파괴하세요.':b.ult?escape21[s]:b.vulnerable21>0?'중앙 핵에 1.5배 피해를 줄 수 있습니다.':b.lasers.length?'황색 점선에서 벗어나세요. 레이저는 반사할 수 없습니다.':s>=6&&!b.core.locked?'장갑 해제 · 중앙의 핵을 집중 공격하세요.':b.phase===3?rageTips[s]:s===0&&!b.nodes.some(n=>n.hp>0)?'양쪽 포대 파괴 완료! 중앙의 핵에 집중하세요.':s===1&&!b.nodes.some(n=>n.hp>0)?'집게 파괴 완료! 중앙 포격을 피해 핵을 노리세요.':s===2&&!b.core.locked?'장갑 해제! 이마의 황금색 핵을 공격하세요.':s===5&&!b.core.locked?'장갑 해제! 중앙 보석을 노리세요.':areas[s][4])
 }
 
 
@@ -737,7 +791,7 @@ const intel=[
  '전류가 시계 방향과 반대 방향으로 번갈아 퍼집니다.',
  '교차 비행하며 양옆에서 쏩니다. 중앙을 주의하세요.',
  '잠수 중에는 피해를 받지 않습니다. 부상할 때 조준하세요.',
- '붉은 점선이 보이면 경로를 벗어나세요. 반격으로 지울 수 없습니다.',
+ '황색 점선이 보이면 경로를 벗어나세요. 반격으로 지울 수 없습니다.',
  '파란 방패가 꺼지는 순간을 노리세요.',
  '접근할 때 방향을 바꿔 돌진 경로를 피하세요.',
  '주황 미사일이 추적을 멈춘 뒤 반대로 꺾으세요.',
@@ -888,14 +942,11 @@ function stepUnit(e,dt){
 function paintUnit(c,e){
  const k=e.kind
  c.save()
- if(e.beamTime>0){
- c.fillStyle='#ff264e';c.fillRect(e.x-7,e.y,14,562);c.fillStyle='#fff5ce';c.fillRect(e.x-3,e.y,6,562)
- }
  if(e.warning>0){
  const dash=e.dive||e.form===6||[3,9,15,23,26].includes(k)
  const col=(k===7||k===25)?'#ff555e':dash?'#ffda51':k===4?'#be95ff':'#ffd16e'
  circle(e.x,e.y,e.r+3+e.warning*13,null,col,1.5)
- if(dash||(k===7||k===25)){
+ if(dash&&k!==7&&k!==25){
  const a=(k===7||k===25)?0:e.aim,len=(k===7||k===25)?562:e.dive||e.form===6?182:k===9?142:k===15?169:182
  c.save();c.translate(e.x,e.y);c.rotate(-a);c.fillStyle=col
  c.globalAlpha=.16;c.fillRect(-8,0,16,len);c.globalAlpha=1;c.setLineDash([6,5])
@@ -964,7 +1015,7 @@ function collect(id,tier=0){
  info=h?'+'+(v-now):id==='S'?v+'회 방어':'Lv.'+v
  }
  }
- g.pickup={id,tier,color,text:label+' '+info,time:1.45}
+ g.pickup={id,tier,color,info,text:label+' '+info,time:1.45}
  sound(tier===2?'legend':tier?'equip':'graze')
 }
 function step23(dt){
@@ -1003,10 +1054,9 @@ function paintGear(c){
  if(g.boost.O)for(const k of [-1,1])tile20(c,6,g.x+k*14,g.y+18,43)
  if(g.boost.A)circle(g.x,g.y,46,null,'#ff718780',1.5)
  const m=g.pickup
- if(m?.time>0){
- const u=1.45-m.time,x=clamp(g.x,84,316),y=g.y<112?g.y+66:g.y-59
- c.globalAlpha=Math.min(1,m.time*4);c.fillStyle='#041227ed';c.fillRect(x-82,y-15,164,23)
- c.font='bold 12px Malgun Gothic';c.textAlign='center';c.fillStyle=m.color;c.fillText(m.text,x,y+1,158)
+ if(m?.time>0&&view43.mode!==2){
+ const u=1.45-m.time
+ c.globalAlpha=Math.min(1,m.time*4);c.fillStyle=m.color
  if(!reduced()&&u<.55){
  for(let j=0;j<(m.tier===2?14:7);j++){
  const a=j*2.69+u*3,r=53*(1-u/.55)
@@ -1024,6 +1074,7 @@ function buffs23(c){
  c.save();let i=0
  for(const id of 'ODTA')if(g.boost[id]){
  const x=g.x>200?3:356,y=(g.boss?100:48)+i++*24
+ if(g.bullets.some(b=>b.x>x-15&&b.x<x+56&&b.y>y-15&&b.y<y+37)||g.boss?.lasers?.some(l=>l.x>x-15&&l.x<x+56)||g.enemies.some(e=>e.beamTime>0&&e.x>x-12&&e.x<x+53))continue
  c.fillStyle='#061325df';c.fillRect(x,y,41,22);icon23(c,key23.indexOf(id),x+10,y+11,21)
  c.fillStyle='white';c.font='bold 11px monospace';c.textAlign='left';c.fillText(Math.ceil(g.boost[id])+'s',x+20,y+15)
  }
@@ -1081,8 +1132,19 @@ function gearHud(set){
   if(el.dataset.value!==n)el.dataset.value=n
  }
  const msg=g.pickup
- set('got',msg?.time>0?msg.text:'')
- if(msg)$('got').style.color=msg.color
+ const slot=$('got'),active=view43.mode<2&&msg?.time>0?msg:null
+ if(slot.last42!==active||slot.mode43!==view43.mode){slot.mode43=view43.mode
+  slot.last42=active;slot.replaceChildren()
+  for(const el of app.querySelectorAll('.gain42'))el.classList.remove('gain42')
+  if(active){
+   const icon=document.createElement('canvas');icon.width=icon.height=56
+   const ic=icon.getContext('2d');ic.fillStyle='#0a2035';ic.fillRect(0,0,56,56)
+   icon23(ic,key23.indexOf(msg.id),28,28,56)
+   const value=msg.info.replace('회 방어','회').replace('Lv.','LV.').replace('+500점 · 충전 +10','+500 / +10%')
+   slot.append(icon);if(!view43.mode)slot.append(value);slot.style.color=msg.color;slot.setAttribute('aria-label',msg.text)
+   $('rank'+msg.id)?.parentElement.classList.add('gain42')
+  }else slot.removeAttribute('aria-label')
+ }
 }
 function gearPanel(){
  return '<div class="mobile kit">'+['P','M','S','U'].map(k=>'<div style="color:'+supplies[k][1]+'"><strong>'+k+'</strong><span>'+supplies[k][0]+'</span><b id="rank'+k+'"></b></div>').join('')+'</div><div id="got" role="status"></div>'
@@ -1121,7 +1183,7 @@ function paintBlasts(c){
  c.save()
  for(const f of g.blazes){
  const {x,y,size,tier,age,life,sparks}=f,u=age/life,r=size*(1-(1-u)**3)
- c.globalAlpha=1-u
+ c.globalAlpha=(1-u)*view43.opacity/100
  if(reduced()){circle(x,y,r*.6,null,'#ffbd69',2);continue}
  if(tier>1){
  for(let i=0;i<6;i++){
@@ -1136,7 +1198,7 @@ function paintBlasts(c){
  c.globalCompositeOperation='source-over';tile20(c,u<.11?6:u<.59?7:8,x,y-u*9,size*(1.5+u))
  }
  c.font='bold 13px monospace';c.textAlign='center';c.lineWidth=3
- for(const f of g.labels){
+ if(!view43.mode)for(const f of g.labels){
  c.globalAlpha=Math.min(1,(.58-f.age)*5);c.strokeStyle='#08131e';c.fillStyle='#ffeb96'
  const y=f.y-12-f.age*54
  c.strokeText('+'+f.value,f.x,y);c.fillText('+'+f.value,f.x,y)
@@ -1172,7 +1234,7 @@ function collapseStep(dt){
 }
 function impactHud(c){
  c.save()
- if(g.chain>1&&!g.collapse){
+ if(view43.mode!==2&&g.chain>1&&!g.collapse){
  const x=g.x<200?274:10,y=g.boss?70:11
  c.fillStyle='#071427ed';c.fillRect(x,y,116,30)
  c.fillStyle='#ffcb71';c.fillRect(x,y+28,116*g.window/4,2)
@@ -1181,7 +1243,7 @@ function impactHud(c){
  }
  if(g.collapse){
  clear31(c)
- }else if(g.cut>0)burst32(c)
+ }else if(g.cut>0&&view43.mode!==2)burst32(c)
  c.restore()
 }
 
@@ -1217,22 +1279,19 @@ function storyScreen(n){
 }
 function radioLine(){
  if(!narrative()||g.collapse||g.entry)return
- if(g.boss){
- if(g.boss.t>5||g.boss.t<1.5)return
- return g.boss.mid?['관제',mids[s]+' 접근. '+tactics[s]]:[pilots[p][1],p>=3?['수치 확인. ','조준 끝! ','길이 보여요. ','시간축 확보. '][p-3]+areas[s][4]:s>=3?['약점 확인! '+areas[s][4],'조준 완료. '+areas[s][4],'드론이 찾았어. '+areas[s][4]][p]:[['포격 사이로 들어갑니다.','조준선 확인! 집게부터 노릴게요.','몸통 장갑을 벗겨 볼게요.'],['날개부터 잘라 낸다.','조준선 확인. 집게부터 날린다.','장갑 확인. 화력을 집중한다.'],['드론으로 날개를 묶어 볼게.','레이저 궤도 확인. 집게를 노려.','세 포대의 신호를 잡았어. 순서대로 갈게.']][p][s]]
- }
+ if(g.boss)return g.boss.mid&&g.boss.t>1.5&&g.boss.t<4.5?['관제',tactics[s]]:null
  const t=g.t
- if(t>2&&t<7)return ['관제',routes14[s][4]]
- if(t>31&&t<36)return [pilots[p][1],voices[p][s]]
- if(t>64&&t<69)return ['관제',routes14[s][5]]
- if(t>94&&t<99)return [pilots[p][1],['대피선이 지나갈 때까지 버텨 볼게요.','탄약은 충분하다. 계속 전진한다.','드론이 항로를 찾았어. 나만 따라와.','냉각포 준비 완료.','로켓 재장전 완료!','날개를 접고 틈을 노릴게요.','시곗바늘이 멈추면 진입할게요.'][p]]
+ if(t>2&&t<5)return ['관제',routes14[s][4]]
+ if(t>31&&t<34)return [pilots[p][1],voices[p][s]]
+ if(t>64&&t<67)return ['관제',routes14[s][5]]
+ if(t>94&&t<97)return [pilots[p][1],['대피선이 지나갈 때까지 버텨 볼게요.','탄약은 충분하다. 계속 전진한다.','드론이 항로를 찾았어. 나만 따라와.','냉각포 준비 완료.','로켓 재장전 완료!','날개를 접고 틈을 노릴게요.','시곗바늘이 멈추면 진입할게요.'][p]]
 }
 function storyHud(){
- const msg=radioLine(),panel=$('radio14')
+ const msg=(!view43.mode||g.boss?.mid?radioLine():null)||(!g.entry&&!g.collapse&&matchMedia('(orientation:portrait)').matches?['항법',sectorNames[s][sector()]]:null),panel=$('radio14')
  if(panel.hidden!==!msg)panel.hidden=!msg
  if(msg){
  if(panel.dataset.line!==msg[1]){
- panel.dataset.line=msg[1];panel.querySelector('b').textContent='무전　/　'+msg[0]
+ panel.dataset.line=msg[1];panel.querySelector('b').textContent=msg[0]
  panel.querySelector('p').textContent=msg[1]}
  }
  const banner=$('alert14')
@@ -1335,7 +1394,7 @@ function burst32(c){
  const col=hues20[p],a=pictures[pilots[p][0]],y=g.y<246?385:88
  const u=clamp(1-g.cut/.72,0,1)
  c.textAlign='center'
- if(quiet32()||!g.fullCast){
+ if(view43.mode||quiet32()||!g.fullCast){
  c.fillStyle='#061224eb';c.fillRect(91,y,218,34)
  text32(c,(g.fullCast?'궁극기':'반격')+'  ·  '+pilots[p][5],200,y+23,16,col,206)
  return
@@ -1485,10 +1544,10 @@ function paintDetails(c){
  for(const f of g.fx){
  if(!f.particles.length)continue
  let u=f.age/.4
- c.globalAlpha=(1-u)**2
+ c.globalAlpha=(1-u)**2*view43.opacity/100
  circle(f.x,f.y,f.size*(.25+u*.58),'#ff6e18')
  circle(f.x,f.y,f.size*.25,'#fff9c3')
- c.globalAlpha=1-u
+ c.globalAlpha=(1-u)*view43.opacity/100
  c.lineWidth=2;c.strokeStyle=f.color;c.beginPath()
  for(const [x,y] of f.particles){
  c.moveTo(f.x+x*u,f.y+y*u);c.lineTo(f.x+x*u*.75,f.y+y*u*.75)
@@ -2784,9 +2843,9 @@ function paintAmmo(c,b){
  const k=b.missile?1:(b.kind21||0)
  const size=b.missile?27:b.split?22:k===2?21:16
  if(b.split&&b.split<.35)circle(b.x,b.y,12+b.split*9,null,'#ff89ea',1.8)
- circle(b.x,b.y,6,'#420824','#ff374f',1.3)
+ circle(b.x,b.y,7.7,'#130b24');circle(b.x,b.y,6,'#420824','#ff374f',1.3)
  stamp21(c,k,b.x,b.y,size,Math.atan2(-b.vx,b.vy))
- circle(b.x,b.y,2.6,'#fff7c4')
+ circle(b.x,b.y,3,'#fffbd6');accent43(c,b.x,b.y)
 }
 
 const num25=i=>String(i+1).padStart(2,'0')

@@ -542,8 +542,57 @@ body:has(:is(#dock,#world)[open]){overflow:hidden}
 #world .season33{font-size:12px}
 }
 }
-#install40{border:1px solid #305069;background:#07172a;padding:10px 12px;border-radius:6px;margin:10px 0}#install40>div{display:flex;align-items:center;justify-content:space-between}#install40 strong{font-size:14px;color:#97f6eb}#install40 button{min-height:40px;padding:6px 12px;font-size:13px;background:#68edd9;color:#071526}#prefs #install40 p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#c5dfeb;word-break:keep-all}#install40 [hidden]{display:none}</style><body><section id="load22" role="status"><em>해온 구조 비행대　/　40</em><h1>UNDERTOW</h1><progress value="0" max="43"></progress><p>출격 준비 중　0%</p><button hidden onclick="location.reload()">다시 불러오기</button></section><main inert><header><span><b>UNDERTOW</b>　/　해온 구조 비행대</span><div class="tools"><button id="dockOpen">격납고</button><button id="wide15">전체화면</button><button id="book">도감</button><button id="mute" aria-label="음소거">소리 켬</button><button id="settings">설정</button><select id="level" aria-label="난이도"><option>쉬움</option><option selected>보통</option><option>어려움</option><option>전문가</option><option>극한</option><option>지옥</option><option>심연</option></select><select aria-label="스테이지 선택" id="stage"><option>캠페인　 /　전체 항로</option><option>훈련　 /　잠긴 구도심</option><option>훈련　 /　해상 풍력단지</option><option>훈련　 /　해온 대수문</option><option>보스 연습　 /　너울</option><option>보스 연습　 /　집게등</option><option>보스 연습　 /　이무기</option><option>훈련　 /　유빙 해협</option><option>훈련　 /　화산 공업항</option><option>훈련　 /　천공 요새</option><option>보스 연습　 /　백야</option><option>보스 연습　 /　불가살</option><option>보스 연습　 /　일륜</option><option>무한 모드</option><option>보스 러시</option><option>도전 · 무결점 비행</option><option>도전 · 연쇄 격추</option><option>도전 · 침묵의 날개</option></select></div></header>
-<dialog id="missions" aria-label="특별 작전"></dialog><dialog id="dock" aria-label="격납고"></dialog><dialog id="world" aria-label="항로 지도"></dialog><dialog id="codex" aria-label="해온 항로 도감"></dialog><dialog id="prefs"><form method="dialog"><small>OPTIONS</small><h3>게임 설정</h3><section id="install40"><div><strong>역조　/　40</strong><button type="button" id="add40">설치 방법</button></div><p id="help40" hidden></p><p id="state40" role="status">오프라인 저장 확인 중</p><button type="button" id="retry40" hidden>다시 저장</button></section><p>일반전 · 역광 비행<br>보스전 · 수문 경보</p><label>음악 <input type="range" id="music" value="35"></label><label>효과음 <input type="range" id="effects" value="50"></label><div class="touch36"><label for="gain36">터치 감도 <output id="read36" for="gain36"></output></label><input id="gain36" type="range" min="1" max="5" step="1" value="3"><label>손가락 가림 보정<input id="lift36" type="checkbox" checked></label><p>기체 근처에서 위로 밀면 기체가 손가락보다 앞서 이동합니다. 하단 중앙에서도 조종할 수 있습니다.</p></div><label>간소화된 연출 (흔들림·슬로모션 끄기) <input type="checkbox" id="reduce"></label><p>극한 이상에서는 무적 중 스치기 충전이 중단됩니다. 지옥과 심연은 직전 난이도의 캠페인 06을 완료하면 열립니다.</p><button class="go">닫기</button></form></dialog><div id="app"></div><nav></nav></main>
+#install40{border:1px solid #305069;background:#07172a;padding:10px 12px;border-radius:6px;margin:10px 0}#install40>div{display:flex;align-items:center;justify-content:space-between}#install40 strong{font-size:14px;color:#97f6eb}#install40 button{min-height:40px;padding:6px 12px;font-size:13px;background:#68edd9;color:#071526}#prefs #install40 p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#c5dfeb;word-break:keep-all}#install40 [hidden]{display:none}#app .play aside #got:not(:empty){display:flex;align-items:center;justify-content:center;gap:4px;font-weight:700;line-height:1.1;white-space:nowrap}
+#got canvas{width:24px;height:24px;flex:none}
+#app .play .kit div.gain42{background:#35888355;box-shadow:inset 0 -2px #76fce8}
+#app .play aside #radio14:not([hidden]){overflow:hidden;pointer-events:none}
+@media (max-aspect-ratio:1/1),(max-height:500px) and (max-width:1000px),(pointer:coarse) and (max-width:1366px){
+#app .play aside #radio14:not([hidden]){display:flex;align-items:center;gap:6px;box-sizing:border-box;max-width:none;line-height:1.3;color:#e7f5ff;background:#071b2e;border-left:3px solid #65edd9;padding:0 6px;font-size:12px}
+#app .play #radio14 b{flex:none;color:#75efe3;font-size:11px}
+#app .play #radio14 p{margin:0;font:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#app .play aside #got:not(:empty){position:static;width:auto;max-width:none;min-height:0;padding:0 4px;text-shadow:none;background:#0a2035;border-radius:5px;font-size:12px}
+@media(orientation:portrait){
+body main:has(.play){--hud:calc(clamp(76px,10.6dvh,104px) + 34px)}
+#app .play aside:first-child{padding-bottom:38px}
+#app .play aside #radio14:not([hidden]){position:absolute;left:0;top:calc(var(--hud) - 34px);width:100%;height:34px}
+#app .play aside #got:not(:empty){grid-area:2/1/3/3;margin-right:10px;height:28px}
+#app .play aside:has(#got:not(:empty)) .kit{visibility:hidden}
+}
+@media(orientation:landscape){
+#app .play aside:first-child{padding-top:34px;position:relative;gap:clamp(4px,2dvh,16px)}
+#app .play aside #got:not(:empty){position:absolute;inset:3px 0 auto;height:28px;width:100%}
+#app .play aside #radio14:not([hidden]){position:static;flex:none;width:100%;height:50px;display:block;padding:1px 4px;text-align:center}
+#app .play aside:last-child{gap:4px;padding-top:42px;padding-bottom:2px}
+#app .play aside #clock{flex:none}
+@media(max-height:300px){#app .play aside #radio14 b{display:none}#app .play aside #radio14:not([hidden]){height:34px}#app .play #precision{height:36px}}
+}
+}
+#prefs{max-height:94dvh;overflow-y:auto;overscroll-behavior:contain}
+#prefs #focus43{border-block:1px solid #305069;padding:10px 0;margin:10px 0;font-size:14px}
+#focus43>div,#focus43>label{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0}
+#focus43 #reset43{font-size:12px;padding:6px 9px;min-height:34px;background:#182f47;color:#bbd9ed}
+#focus43 [role=radiogroup]{margin-top:7px}
+#focus43 [role=radiogroup] label{position:relative;justify-content:center;align-items:center;flex:1;min-height:44px;background:#091627;color:#b5cfe4;border:1px solid #39556d;border-radius:6px;font-weight:bold;cursor:pointer;margin:0;white-space:nowrap;font-size:13px}
+#focus43 [type=radio]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+#focus43 label:has(:checked[type=radio]){background:#72eedb;color:#06243a;border-color:#8efff1}
+#focus43 label:has(:focus-visible[type=radio]){outline:2px solid #ffc663;outline-offset:2px}
+#prefs #desc43{font-size:12px;line-height:1.5;min-height:3em;margin:7px 0;color:#c3d8eb;word-break:keep-all}
+#fx43{margin:0;width:100%;height:36px}
+#contrast43{width:22px;height:22px}
+#value43{color:#78efdd;font-weight:bold}
+#prefs{overflow:hidden;padding:14px 0 68px}
+#prefs form{padding:0 14px;max-height:calc(94dvh - 86px);overflow-y:auto;overscroll-behavior:contain}
+#prefs form>button.go{position:absolute;inset:auto 14px 12px;width:calc(100% - 28px);min-height:44px;padding:8px;font-size:15px}
+</style><body><section id="load22" role="status"><em>해온 구조 비행대　/　44</em><h1>UNDERTOW</h1><progress value="0" max="43"></progress><p>출격 준비 중　0%</p><button hidden onclick="location.reload()">다시 불러오기</button></section><main inert><header><span><b>UNDERTOW</b>　/　해온 구조 비행대</span><div class="tools"><button id="dockOpen">격납고</button><button id="wide15">전체화면</button><button id="book">도감</button><button id="mute" aria-label="음소거">소리 켬</button><button id="settings">설정</button><select id="level" aria-label="난이도"><option>쉬움</option><option selected>보통</option><option>어려움</option><option>전문가</option><option>극한</option><option>지옥</option><option>심연</option></select><select aria-label="스테이지 선택" id="stage"><option>캠페인　 /　전체 항로</option><option>훈련　 /　잠긴 구도심</option><option>훈련　 /　해상 풍력단지</option><option>훈련　 /　해온 대수문</option><option>보스 연습　 /　너울</option><option>보스 연습　 /　집게등</option><option>보스 연습　 /　이무기</option><option>훈련　 /　유빙 해협</option><option>훈련　 /　화산 공업항</option><option>훈련　 /　천공 요새</option><option>보스 연습　 /　백야</option><option>보스 연습　 /　불가살</option><option>보스 연습　 /　일륜</option><option>무한 모드</option><option>보스 러시</option><option>도전 · 무결점 비행</option><option>도전 · 연쇄 격추</option><option>도전 · 침묵의 날개</option></select></div></header>
+<dialog id="missions" aria-label="특별 작전"></dialog><dialog id="dock" aria-label="격납고"></dialog><dialog id="world" aria-label="항로 지도"></dialog><dialog id="codex" aria-label="해온 항로 도감"></dialog><dialog id="prefs"><form method="dialog"><small>OPTIONS</small><h3>게임 설정</h3><section id="focus43">
+<div><strong id="modeTitle43">전투 화면</strong><button type="button" id="reset43">모드 기본값</button></div>
+<div role="radiogroup" aria-labelledby="modeTitle43" aria-describedby="desc43"><label><input type="radio" id="mode430" name="visibility43" value="0">일반</label><label><input type="radio" id="mode431" name="visibility43" value="1">집중</label><label><input type="radio" id="mode432" name="visibility43" value="2">극한 집중</label></div>
+<p id="desc43" aria-live="polite"></p>
+<label for="fx43">폭발 효과 강도 <output id="value43" for="fx43"></output></label>
+<input type="range" id="fx43" min="0" max="100" step="10">
+<label>적탄 테두리 강조<input type="checkbox" id="contrast43"></label>
+</section>
+<section id="install40"><div><strong>역조　/　44</strong><button type="button" id="add40">설치 방법</button></div><p id="help40" hidden></p><p id="state40" role="status">오프라인 저장 확인 중</p><button type="button" id="retry40" hidden>다시 저장</button></section><p>일반전 · 역광 비행<br>보스전 · 수문 경보</p><label>음악 <input type="range" id="music" value="35"></label><label>효과음 <input type="range" id="effects" value="50"></label><div class="touch36"><label for="gain36">터치 감도 <output id="read36" for="gain36"></output></label><input id="gain36" type="range" min="1" max="5" step="1" value="3"><label>손가락 가림 보정<input id="lift36" type="checkbox" checked></label><p>기체 근처에서 위로 밀면 기체가 손가락보다 앞서 이동합니다. 하단 중앙에서도 조종할 수 있습니다.</p></div><label>간소화된 연출 (흔들림·슬로모션 끄기) <input type="checkbox" id="reduce"></label><p>극한 이상에서는 무적 중 스치기 충전이 중단됩니다. 지옥과 심연은 직전 난이도의 캠페인 06을 완료하면 열립니다.</p><button class="go">닫기</button></form></dialog><div id="app"></div><nav></nav></main>
 <script>(()=>{
  const button=document.getElementById('add40'),hint=document.getElementById('help40'),state=document.getElementById('state40')
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
@@ -569,7 +618,7 @@ body:has(:is(#dock,#world)[open]){overflow:hidden}
   if(!worker)return
   const channel=new MessageChannel()
   channel.port1.onmessage=e=>{
-   state.textContent=e.data===40?'오프라인 플레이 준비 완료':'모든 게임 창을 닫고 다시 열면 업데이트됩니다.'
+   state.textContent=e.data===44?'오프라인 플레이 준비 완료':'모든 게임 창을 닫고 다시 열면 업데이트됩니다.'
    channel.port1.close()
   }
   worker.postMessage('version',[channel.port2])
@@ -578,7 +627,7 @@ body:has(:is(#dock,#world)[open]){overflow:hidden}
   retry.hidden=true
   state.textContent='오프라인 저장 중 · 첫 저장에는 인터넷이 필요합니다.'
   try{
-   const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+   const reg=await navigator.serviceWorker.register('./sw.js?v=44',{scope:'./',updateViaCache:'none'})
    function watch(){
     const worker=reg.installing
     if(worker)worker.addEventListener('statechange',()=>{
@@ -599,4 +648,4 @@ body:has(:is(#dock,#world)[open]){overflow:hidden}
   register()
  }else state.textContent='이 브라우저에서는 온라인으로 플레이할 수 있습니다.'
 })()
-</script><script src="game.js?v=40"></script></body></html>
+</script><script src="game.js?v=44"></script></body></html>

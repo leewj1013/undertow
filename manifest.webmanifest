@@ -5,7 +5,7 @@
   "description": "해온 구조 비행대의 탄막 슈팅 게임",
   "id": "./",
   "scope": "./",
-  "start_url": "./?v=40",
+  "start_url": "./?v=44",
   "display": "fullscreen",
   "display_override": [
     "fullscreen",
